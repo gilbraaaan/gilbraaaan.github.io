@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     initCvViewer();
+    initProjectGalleries();
 
     // 1. Smooth Scrolling for navbar links
     document.querySelectorAll('.pixel-link').forEach(anchor => {
@@ -493,4 +494,127 @@ function initCvViewer() {
 
     // View only: block the right-click "Save image as..." menu on the pages
     pages.addEventListener('contextmenu', (e) => e.preventDefault());
+}
+
+// ===== PROJECT GALLERIES =====
+// Shows .gallery-item cards a page at a time (data-per-page, default 4) with
+// PREV / NEXT, and opens a detail popup for the clicked project.
+function initProjectGalleries() {
+    const modal = document.getElementById('project-modal');
+    if (!modal) return;
+
+    const mediaMain = modal.querySelector('.project-media-main');
+    const mediaThumbs = modal.querySelector('.project-media-thumbs');
+    const titleEl = modal.querySelector('#project-modal-title');
+    const descEl = modal.querySelector('.project-modal-desc');
+    const toolsEl = modal.querySelector('.project-modal-tools');
+    let lastTrigger = null;
+
+    // --- Pagination ---
+    document.querySelectorAll('.project-gallery').forEach(gallery => {
+        const items = Array.from(gallery.querySelectorAll('.gallery-item'));
+        const perPage = parseInt(gallery.dataset.perPage, 10) || 4;
+        const pageCount = Math.ceil(items.length / perPage);
+        const controls = gallery.querySelector('.gallery-controls');
+        const prev = gallery.querySelector('.gallery-prev');
+        const next = gallery.querySelector('.gallery-next');
+        const label = gallery.querySelector('.gallery-page');
+        let page = 0;
+
+        function show(p) {
+            page = (p + pageCount) % pageCount;
+            items.forEach((item, i) => {
+                item.hidden = Math.floor(i / perPage) !== page;
+            });
+            if (label) label.textContent = (page + 1) + ' / ' + pageCount;
+        }
+
+        if (controls) controls.hidden = pageCount <= 1;
+        if (prev) prev.addEventListener('click', () => show(page - 1));
+        if (next) next.addEventListener('click', () => show(page + 1));
+        show(0);
+
+        items.forEach(item => {
+            item.addEventListener('click', () => openProject(item));
+            item.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openProject(item);
+                }
+            });
+        });
+    });
+
+    // --- Detail popup ---
+    function showMedia(source) {
+        mediaMain.innerHTML = '';
+        const el = source.cloneNode(true);
+        el.removeAttribute('loading');
+        if (el.tagName === 'VIDEO') {
+            el.src = el.src.split('#')[0];
+            el.controls = true;
+            el.playsInline = true;
+            el.autoplay = true;
+            el.loop = true;
+            el.muted = true;
+        }
+        mediaMain.appendChild(el);
+    }
+
+    function openProject(item) {
+        lastTrigger = item;
+        const detail = item.querySelector('.gallery-detail');
+        const detailMedia = detail && detail.querySelector('.detail-media');
+        // Use the detail media list if given, otherwise the card thumbnail
+        const media = detailMedia
+            ? Array.from(detailMedia.children)
+            : Array.from(item.querySelectorAll('.gallery-thumb img, .gallery-thumb video'));
+
+        titleEl.textContent = item.querySelector('.gallery-title').textContent;
+        descEl.textContent = detail ? detail.querySelector('.detail-desc').textContent.replace(/\s+/g, ' ').trim() : '';
+        toolsEl.innerHTML = '';
+        const tools = detail && detail.querySelector('.web-card-tools');
+        if (tools) toolsEl.append(...Array.from(tools.children).map(t => t.cloneNode(true)));
+
+        mediaThumbs.innerHTML = '';
+        if (media.length > 1) {
+            media.forEach((m, i) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.setAttribute('aria-label', 'Show media ' + (i + 1));
+                const thumb = m.cloneNode(true);
+                if (thumb.tagName === 'VIDEO') {
+                    thumb.src = thumb.src.split('#')[0] + '#t=0.5';
+                    thumb.muted = true;
+                    thumb.preload = 'metadata';
+                }
+                btn.appendChild(thumb);
+                btn.addEventListener('click', () => {
+                    mediaThumbs.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    showMedia(m);
+                });
+                if (i === 0) btn.classList.add('active');
+                mediaThumbs.appendChild(btn);
+            });
+        }
+        if (media[0]) showMedia(media[0]);
+
+        modal.hidden = false;
+        document.body.classList.add('cv-open');
+        modal.querySelector('.project-close-btn').focus();
+    }
+
+    function closeProject() {
+        modal.hidden = true;
+        mediaMain.innerHTML = '';   // stops any playing video
+        mediaThumbs.innerHTML = '';
+        document.body.classList.remove('cv-open');
+        if (lastTrigger) lastTrigger.focus();
+    }
+
+    modal.querySelectorAll('[data-project-close]').forEach(el => el.addEventListener('click', closeProject));
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.hidden) closeProject();
+    });
 }

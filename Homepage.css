@@ -895,81 +895,11 @@ img {
     margin-top: 50px;
 }
 
-/* ===== UNITY INTERACTIVE APPS ===== */
+/* ===== GAME DEVELOPMENT ===== */
 .unity-gif {
     width: 100%;
     height: auto;
     display: block;
-}
-
-#carousel-pixelart .web-card {
-    display: grid;
-    grid-template-columns: var(--unity-gif-width) 1fr;
-    column-gap: 20px;
-    align-items: start;
-}
-
-#carousel-pixelart .unity-gif {
-    grid-column: 1;
-    grid-row: 1 / span 3;
-}
-
-#carousel-pixelart .web-card-title,
-#carousel-pixelart .web-card-desc,
-#carousel-pixelart .web-card-tools {
-    grid-column: 2;
-}
-
-/* ===== REAL WORLD DEPLOYMENTS ===== */
-#carousel-deployments .web-card {
-    display: grid;
-    grid-template-columns: var(--unity-gif-width) 1fr;
-    column-gap: 20px;
-    align-items: start;
-}
-
-#carousel-deployments .deploy-media {
-    grid-column: 1;
-    grid-row: 1 / span 3;
-    width: 100%;
-    height: 360px;
-    background: #000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-}
-
-#carousel-deployments .deploy-media img,
-#carousel-deployments .deploy-media video {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-}
-
-#carousel-deployments .web-card-title,
-#carousel-deployments .web-card-desc,
-#carousel-deployments .web-card-tools {
-    grid-column: 2;
-}
-
-@media (max-width: 768px) {
-    #carousel-deployments .web-card {
-        grid-template-columns: 1fr;
-    }
-
-    #carousel-deployments .deploy-media {
-        grid-row: auto;
-        height: 300px;
-        margin-bottom: 12px;
-    }
-
-    #carousel-deployments .web-card-title,
-    #carousel-deployments .web-card-desc,
-    #carousel-deployments .web-card-tools {
-        grid-column: 1;
-    }
 }
 
 #carousel-gamedev .web-card {
@@ -977,25 +907,299 @@ img {
 }
 
 #carousel-gamedev .web-card-tools,
-#carousel-pixelart .web-card-tools,
 #carousel-webdev .web-card-tools {
     justify-content: center;
 }
 
+/* ===== PROJECT GALLERY (Real World Deployments / Interactive Apps) ===== */
+.project-gallery {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+.gallery-item {
+    background: linear-gradient(145deg, rgba(8, 20, 13, 0.92), rgba(6, 12, 9, 0.96));
+    border: 1px solid rgba(0, 255, 157, 0.18);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    animation: galleryIn 0.3s ease-out both;
+}
+
+.gallery-item[hidden] {
+    display: none;
+}
+
+.gallery-item:hover,
+.gallery-item:focus-visible {
+    transform: translateY(-4px);
+    border-color: var(--text-primary);
+    box-shadow: 0 0 20px var(--glow-green);
+    outline: none;
+}
+
+@keyframes galleryIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.gallery-thumb {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    background: #000;
+    overflow: hidden;
+}
+
+.gallery-thumb img,
+.gallery-thumb video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+    transition: transform 0.4s;
+}
+
+.gallery-item:hover .gallery-thumb img,
+.gallery-item:hover .gallery-thumb video {
+    transform: scale(1.06);
+}
+
+/* "VIEW" hint over the thumbnail on hover */
+.gallery-thumb::after {
+    content: 'VIEW ▸';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.55rem;
+    color: var(--text-primary);
+    background: rgba(3, 8, 5, 0.55);
+    opacity: 0;
+    transition: opacity 0.25s;
+}
+
+.gallery-item:hover .gallery-thumb::after,
+.gallery-item:focus-visible .gallery-thumb::after {
+    opacity: 1;
+}
+
+.gallery-play {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    z-index: 1;
+    font-size: 0.6rem;
+    color: var(--text-primary);
+    background: rgba(3, 8, 5, 0.8);
+    border: 1px solid var(--text-primary);
+    padding: 4px 6px;
+}
+
+.gallery-title {
+    color: var(--text-primary);
+    font-size: 0.5rem;
+    line-height: 1.8;
+    padding: 10px;
+}
+
+.gallery-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.gallery-controls[hidden] {
+    display: none;
+}
+
+.gallery-page {
+    color: var(--text-secondary);
+    font-size: 0.55rem;
+    min-width: 50px;
+    text-align: center;
+}
+
+.gallery-controls .pixel-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+    pointer-events: none;
+}
+
+/* ===== PROJECT MODAL ===== */
+.project-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.project-modal[hidden] {
+    display: none;
+}
+
+.project-modal-box {
+    position: relative;
+    width: 100%;
+    max-width: 960px;
+    max-height: 92vh;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 24px;
+    padding: 24px;
+    margin-bottom: 0;
+    text-align: left;
+    animation: cvPopIn 0.25s ease-out;
+}
+
+.project-close-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    padding: 8px 12px;
+}
+
+.project-media-main {
+    background: #000;
+    height: min(60vh, 480px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.project-media-main img,
+.project-media-main video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.project-media-thumbs {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    overflow-x: auto;
+}
+
+.project-media-thumbs:empty {
+    display: none;
+}
+
+.project-media-thumbs button {
+    flex: 0 0 64px;
+    height: 64px;
+    padding: 0;
+    background: #000;
+    border: 1px solid rgba(0, 255, 157, 0.2);
+    cursor: pointer;
+    position: relative;
+}
+
+.project-media-thumbs button.active {
+    border-color: var(--text-primary);
+    box-shadow: 0 0 10px var(--glow-green);
+}
+
+.project-media-thumbs img,
+.project-media-thumbs video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+}
+
+.project-modal-info {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 36px;
+}
+
+.project-modal-info .pixel-heading {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.project-modal-desc {
+    flex: 0 0 auto;
+}
+
+/* Tablet: 2 x 2 grid, modal stacked */
 @media (max-width: 768px) {
-    #carousel-pixelart .web-card {
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .gallery-title {
+        font-size: 0.45rem;
+        padding: 8px;
+    }
+
+    .project-modal {
+        padding: 8px;
+    }
+
+    .project-modal-box {
         grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 14px;
+        max-height: 96vh;
     }
 
-    #carousel-pixelart .unity-gif {
-        grid-row: auto;
-        grid-column: 1;
+    .project-media-main {
+        height: 45vh;
     }
 
-    #carousel-pixelart .web-card-title,
-    #carousel-pixelart .web-card-desc,
-    #carousel-pixelart .web-card-tools {
-        grid-column: 1;
+    .project-modal-info {
+        padding-top: 0;
+    }
+
+    .project-modal-info .pixel-heading {
+        font-size: 0.7rem;
+        padding-right: 0;
+    }
+
+    /* Keep the close button clear of the media on small screens */
+    .project-modal-media {
+        margin-top: 40px;
+    }
+
+    .gallery-controls {
+        gap: 10px;
+    }
+}
+
+/* Touch screens: no hover, so drop the hover-only overlay */
+@media (hover: none) {
+    .gallery-thumb::after {
+        display: none;
     }
 }
 
