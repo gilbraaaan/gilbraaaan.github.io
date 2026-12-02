@@ -5,57 +5,65 @@
     <meta charset="UTF-8">
     <link rel="icon" type="image/svg+xml" href="/UI UX/joystick.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AGiL - Portfolio</title>
-    <!-- Pixel Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="Homepage.css?v=2.0.8">
+    <title>M Gilbran EP — Creative Technologist</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="Homepage.css?v=3.1.0">
 </head>
 
 <body>
 
-    <!-- <header class="navbar">
-        <div class="nav-container">
-            <span class="logo blink-slow">Lv 1</span>
-            <nav class="nav-links">
-                <a href="#about" class="pixel-link">ABOUT</a>
-                <a href="#projects" class="pixel-link">STAGE SELECT</a>
-                <a href="#skills" class="pixel-link">INVENTORY</a>
-                <a href="#contact" class="pixel-link">CONTACT</a>
-            </nav>
+    <!-- HUD BAR -->
+    <header class="hud-bar">
+        <a href="#hero" class="hud-brand"><span class="hud-mark" aria-hidden="true"></span>AGIL<span class="hud-dim">.DEV</span></a>
+        <nav class="hud-nav">
+            <a href="#lab">LAB</a>
+            <a href="#projects">WORK</a>
+            <a href="#skills">STACK</a>
+            <a href="#contact">CONTACT</a>
+        </nav>
+        <div class="hud-readout">
+            <span>X <b id="hud-x">0000</b> Y <b id="hud-y">0000</b></span>
+            <span>TSK <b id="hud-time">--:--</b></span>
         </div>
-    </header> -->
-
+        <div class="hud-progress"><span id="hud-progress"></span></div>
+    </header>
 
     <!-- HERO -->
-    <section id="hero" class="game-section">
-        <div class="hero-content">
-            <img class="glitch-logo" src="./UI UX/Logo/Logo-Polos4.png" alt="PlaykaraSTD" width="100" height="100"
-                href="https://linktr.ee/PlaykaraSTD">
-            <h1 class="glitch" data-text="Karilan">M GILBRAN EP</h1>
-            <!-- <h2 class="subtitle type-text">Tasikmalaya, Indonesia</h2> -->
-            <!-- <h3 class="subtitle-name">M GILBRAN EP</h3> -->
+    <section id="hero" class="game-section hero">
+        <div class="hero-grid">
+            <div class="hero-main">
+                <p class="mono-label"><b>[ SHEET 01 ]</b> — PROFILE / INTERACTIVE DEVELOPER</p>
+                <h1 class="hero-name" data-scramble>M. Gilbran EP</h1>
+                <p class="hero-role">Creative Technologist<span class="slash">/</span>Interactive Developer</p>
+                <ul class="hero-specs">
+                    <li>Unity 3D</li>
+                    <li>Web AR</li>
+                    <li>Kiosk &amp; Arcade</li>
+                    <li>Photobooth</li>
+                    <li>Web Apps</li>
+                </ul>
 
-            <div class="dialog-box pop-anim">
-                <!-- <div class="dialog-speaker">Karilan</div> -->
-                <div class="dialog-text">
-                    <p id="dialog-typing">Hello! my name is M. Gilbran EP (Agil).
-                        I specialize in Unity game development, 2D/3D design, interactive game machines,
-                        photobooth applications, and web development. I enjoy building engaging
-                        interactive experiences that combine creativity, technology,
-                        and user-centered design. Always eager to learn, improve, and
-                        embrace new challenges in game development and digital innovation.
-                    </p>
-                    <span class="dialog-arrow blink-fast">▼</span>
+                <div class="dialog-box">
+                    <div class="dialog-text">
+                        <p id="dialog-typing">Hello! my name is M. Gilbran EP (Agil).
+                            I specialize in Unity game development, 2D/3D design, interactive game machines,
+                            photobooth applications, and web development. I enjoy building engaging
+                            interactive experiences that combine creativity, technology,
+                            and user-centered design. Always eager to learn, improve, and
+                            embrace new challenges in game development and digital innovation.
+                        </p>
+                    </div>
                 </div>
-            </div>
-            <div class="button-container margin-top-lg">
-                <!-- <a href="#projects" class="pixel-btn primary sprite-hover">
-                        <span class="btn-text">START STAGE</span>
-                    </a> -->
-                <a href="https://www.upwork.com/freelancers/~01fce1acd76382204f"
-                    class="pixel-btn secondary sprite-hover">
-                    <span class="btn-text">HIRE ME</span>
-                </a>
+
+                <div class="button-container">
+                    <a href="https://www.upwork.com/freelancers/~01fce1acd76382204f"
+                        class="pixel-btn primary sprite-hover">
+                        <span class="btn-text">HIRE ME →</span>
+                    </a>
                 <button type="button" class="pixel-btn secondary sprite-hover" id="cv-open">
                     <span class="btn-text">VIEW CV</span>
                 </button>
@@ -69,12 +77,116 @@
                 <a href="PrivacyPolicy.html" target="_blank" class="pixel-btn secondary sprite-hover">
                     <span class="btn-text">PRIVACY POLICY</span>
                 </a>
+                </div>
             </div>
+
+            <!-- Engineering-drawing title block -->
+            <aside class="title-block pixel-frame pop-anim">
+                <div class="title-block-logo">
+                    <div class="radar">
+                        <span class="radar-sweep" aria-hidden="true"></span>
+                        <span class="radar-blip" aria-hidden="true"></span>
+                        <span class="radar-ring" aria-hidden="true"></span>
+                        <span class="radar-ring" aria-hidden="true"></span>
+                        <span class="radar-ring" aria-hidden="true"></span>
+                        <img class="glitch-logo" src="./UI UX/Logo/Logo-Polos4.png" alt="PlaykaraSTD" width="96"
+                            height="96">
+                    </div>
+                </div>
+                <dl>
+                    <div>
+                        <dt>DRAWN BY</dt>
+                        <dd>M. GILBRAN EKA PAWITRA</dd>
+                    </div>
+                    <div>
+                        <dt>ALIAS</dt>
+                        <dd>AGIL</dd>
+                    </div>
+                    <div>
+                        <dt>DISCIPLINE</dt>
+                        <dd>CREATIVE TECHNOLOGY</dd>
+                    </div>
+                    <div>
+                        <dt>BASE</dt>
+                        <dd>TASIKMALAYA, ID</dd>
+                    </div>
+                    <div>
+                        <dt>STATUS</dt>
+                        <dd><span class="status-dot"></span>OPEN FOR PROJECTS</dd>
+                    </div>
+                    <div>
+                        <dt>REV</dt>
+                        <dd>2026.12</dd>
+                    </div>
+                </dl>
+            </aside>
+        </div>
     </section>
 
-    <!-- SKILLS / INVENTORY -->
+    <!-- LIVE LAB: MediaPipe pose tracking demo -->
+    <section id="lab" class="game-section">
+        <h2 class="section-title">Live Lab</h2>
+        <div class="lab pixel-frame pop-anim">
+            <div class="lab-stage" id="lab-stage">
+                <video id="lab-video" playsinline muted hidden></video>
+                <canvas id="lab-canvas" aria-label="Body tracking preview"></canvas>
+                <div class="lab-overlay" id="lab-overlay">
+                    <p class="mono-label"><b>[ EXPERIMENT 01 ]</b> — BODY TRACKING / MEDIAPIPE</p>
+                    <p class="lab-copy">Turn on your camera and this page tracks 33 body landmarks in real time,
+                        the same tech behind my pose-detection photobooths. Everything runs in your browser —
+                        nothing is recorded or uploaded.</p>
+                    <button type="button" class="pixel-btn primary" id="lab-start">ENABLE CAMERA</button>
+                    <p class="lab-status" id="lab-status" role="status"></p>
+                </div>
+            </div>
+            <aside class="lab-readout">
+                <p class="mono-label"><b>[ READOUT ]</b></p>
+                <dl>
+                    <div>
+                        <dt>MODE</dt>
+                        <dd id="lab-mode">DEMO</dd>
+                    </div>
+                    <div>
+                        <dt>MODEL</dt>
+                        <dd>POSE LANDMARKER LITE</dd>
+                    </div>
+                    <div>
+                        <dt>FPS</dt>
+                        <dd id="lab-fps">--</dd>
+                    </div>
+                    <div>
+                        <dt>LANDMARKS</dt>
+                        <dd id="lab-points">--</dd>
+                    </div>
+                    <div>
+                        <dt>L ELBOW</dt>
+                        <dd id="lab-lelbow">--</dd>
+                    </div>
+                    <div>
+                        <dt>R ELBOW</dt>
+                        <dd id="lab-relbow">--</dd>
+                    </div>
+                    <div>
+                        <dt>L KNEE</dt>
+                        <dd id="lab-lknee">--</dd>
+                    </div>
+                    <div>
+                        <dt>R KNEE</dt>
+                        <dd id="lab-rknee">--</dd>
+                    </div>
+                    <div>
+                        <dt>GESTURE</dt>
+                        <dd id="lab-gesture">--</dd>
+                    </div>
+                </dl>
+                <button type="button" class="pixel-btn secondary" id="lab-stop" hidden>STOP CAMERA</button>
+            </aside>
+        </div>
+    </section>
+
+    <!-- SKILLS / STACK -->
     <section id="skills" class="game-section">
-        <h2 class="section-title">SOFT SKILLS</h2>
+        <h2 class="section-title">STACK</h2>
 
         <div class="inventory-container">
             <div class="items-panel pixel-frame pop-anim">
@@ -169,7 +281,7 @@
                         <div class="gallery-thumb">
                             <video src="./Real-World Deployments/ocbc kiosk.mp4#t=0.5" muted playsinline
                                 preload="metadata"></video>
-                            <span class="gallery-play" aria-hidden="true">▶</span>
+                            <span class="gallery-play" aria-hidden="true">PLAY</span>
                         </div>
                         <h4 class="gallery-title">OCBC Endless Runner Kiosk</h4>
                         <div class="gallery-detail" hidden>
@@ -241,9 +353,9 @@
                     </article>
                 </div>
                 <div class="gallery-controls">
-                    <button type="button" class="pixel-btn secondary gallery-prev">❮ PREV</button>
+                    <button type="button" class="pixel-btn secondary gallery-prev">← PREV</button>
                     <span class="gallery-page"></span>
-                    <button type="button" class="pixel-btn secondary gallery-next">NEXT ❯</button>
+                    <button type="button" class="pixel-btn secondary gallery-next">NEXT →</button>
                 </div>
             </div>
 
@@ -479,9 +591,9 @@
                     </article>
                 </div>
                 <div class="gallery-controls">
-                    <button type="button" class="pixel-btn secondary gallery-prev">❮ PREV</button>
+                    <button type="button" class="pixel-btn secondary gallery-prev">← PREV</button>
                     <span class="gallery-page"></span>
-                    <button type="button" class="pixel-btn secondary gallery-next">NEXT ❯</button>
+                    <button type="button" class="pixel-btn secondary gallery-next">NEXT →</button>
                 </div>
             </div>
 
@@ -493,11 +605,11 @@
                         <div class="web-card-header">
                             <div class="web-card-info">
                                 <h4 class="web-card-title">Warung Bu Warnet</h4>
-                                <p class="web-card-password">🔑 Password : 555666</p>
+                                <p class="web-card-password">PASS: 555666</p>
                             </div>
                             <a href="https://warungbuwarnet.pages.dev/" target="_blank"
                                 class="pixel-btn secondary web-visit-btn">
-                                <span class="btn-text">VISIT ↗</span>
+                                <span class="btn-text">VISIT →</span>
                             </a>
                         </div>
                         <p class="web-card-desc">E-commerce catalog website for an Indonesian market shop.
@@ -522,7 +634,7 @@
                             </div>
                             <a href="https://signwall.pages.dev/" target="_blank"
                                 class="pixel-btn secondary web-visit-btn">
-                                <span class="btn-text">VISIT ↗</span>
+                                <span class="btn-text">VISIT →</span>
                             </a>
                         </div>
                         <p class="web-card-desc">Interactive digital signing wall. Attendees join
@@ -537,8 +649,8 @@
                     </div>
                 </div>
                 <div class="carousel-controls">
-                    <button class="pixel-btn secondary" onclick="moveSlide('carousel-webdev', -1)">❮ PREV</button>
-                    <button class="pixel-btn secondary" onclick="moveSlide('carousel-webdev', 1)">NEXT ❯</button>
+                    <button class="pixel-btn secondary" onclick="moveSlide('carousel-webdev', -1)">← PREV</button>
+                    <button class="pixel-btn secondary" onclick="moveSlide('carousel-webdev', 1)">NEXT →</button>
                 </div>
             </div>
 
@@ -593,9 +705,9 @@
                     </div>
                 </div>
                 <div class="carousel-controls">
-                    <button class="pixel-btn secondary" onclick="moveSlide('carousel-sketchfab', -1)">❮
+                    <button class="pixel-btn secondary" onclick="moveSlide('carousel-sketchfab', -1)">←
                         PREV</button>
-                    <button class="pixel-btn secondary" onclick="moveSlide('carousel-sketchfab', 1)">NEXT ❯</button>
+                    <button class="pixel-btn secondary" onclick="moveSlide('carousel-sketchfab', 1)">NEXT →</button>
                 </div>
             </div>
 
@@ -660,8 +772,8 @@
                     </div>
                 </div>
                 <div class="carousel-controls">
-                    <button class="pixel-btn secondary" onclick="moveSlide('carousel-gamedev', -1)">❮ PREV</button>
-                    <button class="pixel-btn secondary" onclick="moveSlide('carousel-gamedev', 1)">NEXT ❯</button>
+                    <button class="pixel-btn secondary" onclick="moveSlide('carousel-gamedev', -1)">← PREV</button>
+                    <button class="pixel-btn secondary" onclick="moveSlide('carousel-gamedev', 1)">NEXT →</button>
                 </div>
             </div>
 
@@ -687,8 +799,8 @@
                     <div class="card pixel-border pop-anim"><img src="./UI UX/Gif/RayapPorto.gif" alt="Rayap"></div>
                 </div>
                 <div class="carousel-controls">
-                    <button class="pixel-btn secondary" onclick="moveSlide('carousel-youtube', -1)">❮ PREV</button>
-                    <button class="pixel-btn secondary" onclick="moveSlide('carousel-youtube', 1)">NEXT ❯</button>
+                    <button class="pixel-btn secondary" onclick="moveSlide('carousel-youtube', -1)">← PREV</button>
+                    <button class="pixel-btn secondary" onclick="moveSlide('carousel-youtube', 1)">NEXT →</button>
                 </div>
             </div>
 
@@ -707,41 +819,36 @@
                     <div class="card pixel-border pop-anim"><img src="./UI UX/AR Gif/AR4.gif" alt="AR 4"></div>
                 </div>
                 <div class="carousel-controls">
-                    <button class="pixel-btn secondary" onclick="moveSlide('carousel-ar', -1)">❮ PREV</button>
-                    <button class="pixel-btn secondary" onclick="moveSlide('carousel-ar', 1)">NEXT ❯</button>
+                    <button class="pixel-btn secondary" onclick="moveSlide('carousel-ar', -1)">← PREV</button>
+                    <button class="pixel-btn secondary" onclick="moveSlide('carousel-ar', 1)">NEXT →</button>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- CONTACT / GAME OVER -->
+    <!-- CONTACT -->
     <section id="contact" class="game-section">
         <div class="game-over-screen">
-            <h1 class="glitch" data-text="START A NEW QUEST">START A NEW QUEST</h1>
-            <h3 class="subtitle type-text">Need an ally for your next project?</br>
-                Send a message in below.</h3>
-            <!-- <p class="score-text">SCORE: 999999</p>  -->
-            <div class="contact-box pixel-frame pop-anim margin-top-lg">
-                <h3 class="pixel-heading">CONTINUE?</h3>
-                <!-- <p class="score-text"> Ready to start a new quest? Need an ally for your next game project?
-                        Send a message via the neural link below.</p> -->
-                <p style="margin-top: 20px; display:flex; justify-content:center; align-items:center; gap:10px;">
-                    <img src="./UI UX/email.png" style="filter: grayscale(100%) brightness(200%);" width="20px"
-                        height="20px">
-                    <a href="mailto:mgilbraneka@gmail.com" class="pixel-link email-link">mgilbraneka@gmail.com</a>
-                </p>
-                <div class="button-container margin-top-lg">
+            <h2 class="section-title" data-scramble>Let's build something interactive</h2>
+            <p class="contact-lead">Need an ally for your next project? Send a message below.</p>
+            <div class="contact-box pixel-frame pop-anim">
+                <div>
+                    <p class="mono-label"><b>[ CHANNEL ]</b> — EMAIL</p>
+                    <a href="mailto:mgilbraneka@gmail.com" class="email-link">mgilbraneka@gmail.com</a>
+                </div>
+                <div class="button-container">
                     <a href="mailto:mgilbraneka@gmail.com" class="pixel-btn primary sprite-hover"><span
-                            class="btn-text">YES</span></a>
-                    <a href="#hero" class="pixel-btn secondary sprite-hover"><span class="btn-text">NO</span></a>
+                            class="btn-text">SEND EMAIL →</span></a>
+                    <a href="#hero" class="pixel-btn secondary sprite-hover"><span class="btn-text">BACK TO TOP
+                            ↑</span></a>
                 </div>
             </div>
         </div>
     </section>
-    </main>
 
     <footer class="footer">
-        <p>2020 | M GILBRAN EP</p>
+        <p>© 2020–2026 M GILBRAN EP</p>
+        <p>SHEET 04 / 04 — DRAWN IN HTML, CSS &amp; JS</p>
     </footer>
 
     <!-- PROJECT DETAIL (filled from the clicked .gallery-item) -->
@@ -750,7 +857,7 @@
         <div class="cv-modal-backdrop" data-project-close></div>
         <div class="project-modal-box pixel-frame">
             <button type="button" class="pixel-btn secondary project-close-btn" data-project-close
-                aria-label="Close">✕</button>
+                aria-label="Close">×</button>
             <div class="project-modal-media">
                 <div class="project-media-main"></div>
                 <div class="project-media-thumbs"></div>
@@ -770,7 +877,7 @@
             <div class="cv-modal-header">
                 <h3 class="pixel-heading" id="cv-modal-title">CURRICULUM VITAE</h3>
                 <button type="button" class="pixel-btn secondary cv-close-btn" data-cv-close
-                    aria-label="Close CV">✕</button>
+                    aria-label="Close CV">×</button>
             </div>
             <div class="cv-modal-body" id="cv-pages">
                 <p class="cv-loading blink-slow">LOADING...</p>
@@ -780,7 +887,7 @@
 
     <!-- Vanilla Motion script directly from Framer CDN -->
     <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
-    <script src="HomePageAnimation.Js?v=2.0.8"></script>
+    <script src="HomePageAnimation.Js?v=3.1.0"></script>
 </body>
 
 </html>
