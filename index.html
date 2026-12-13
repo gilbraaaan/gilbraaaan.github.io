@@ -11,7 +11,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="Homepage.css?v=3.3.0">
+    <link rel="stylesheet" href="Homepage.css?v=3.4.0">
 </head>
 
 <body>
@@ -20,8 +20,7 @@
     <header class="hud-bar">
         <a href="#hero" class="hud-brand"><span class="hud-mark" aria-hidden="true"></span>AGIL<span class="hud-dim">.DEV</span></a>
         <nav class="hud-nav">
-            <a href="#chess">PLAY</a>
-            <a href="#lab">LAB</a>
+            <a href="#playground">PLAY</a>
             <a href="#projects">WORK</a>
             <a href="#skills">STACK</a>
             <a href="#contact">CONTACT</a>
@@ -124,100 +123,62 @@
         </div>
     </section>
 
-    <!-- HOLO CHESS -->
-    <section id="chess" class="game-section">
-        <h2 class="section-title">Holo Chess</h2>
-        <div class="chess pixel-frame pop-anim">
-            <div class="chess-board-wrap">
-                <canvas id="chess-board" width="448" height="448" aria-label="Chess board"></canvas>
-            </div>
-            <aside class="chess-panel">
-                <p class="chess-label" id="chess-players">P1 VS CPU</p>
-                <div class="chess-status" id="chess-status" role="status">YOUR MOVE</div>
-
-                <div class="chess-row">
-                    <button type="button" class="pixel-btn chess-btn active" data-chess-mode="cpu">VS CPU</button>
-                    <button type="button" class="pixel-btn chess-btn" data-chess-mode="pvp">2 PLAYER</button>
+    <!-- PLAYGROUND: launchers for the chess game and the pose-tracking lab (open in modals) -->
+    <section id="playground" class="game-section">
+        <h2 class="section-title">Playground</h2>
+        <div class="launcher-grid">
+            <article class="launcher pixel-frame pop-anim">
+                <div class="launcher-preview launcher-preview-chess" aria-hidden="true">
+                    <div class="mini-board"></div>
+                    <span class="mini-piece mini-w"></span>
+                    <span class="mini-piece mini-b"></span>
                 </div>
-                <button type="button" class="pixel-btn chess-btn" id="chess-level">LEVEL: NORMAL</button>
-
-                <div class="chess-captured">
-                    <p class="chess-label">TAKEN</p>
-                    <div class="chess-cap" id="chess-cap-w"></div>
-                    <div class="chess-cap" id="chess-cap-b"></div>
+                <div class="launcher-body">
+                    <p class="mono-label"><b>[ GAME 01 ]</b> — CANVAS / AI ENGINE</p>
+                    <h3 class="launcher-title">Holo Chess</h3>
+                    <p class="launcher-copy">Full chess rules with a built-in alpha-beta engine. Play the CPU on two levels or a friend on the same screen.</p>
+                    <div class="web-card-tools">
+                        <span class="tool-badge">Canvas 2D</span>
+                        <span class="tool-badge">JavaScript</span>
+                        <span class="tool-badge">Minimax AI</span>
+                    </div>
+                    <button type="button" class="pixel-btn primary" data-open-modal="chess-modal">PLAY CHESS →</button>
                 </div>
-
-                <div class="chess-log-wrap">
-                    <p class="chess-label">MOVES</p>
-                    <ol class="chess-log" id="chess-log"></ol>
+            </article>
+            <article class="launcher pixel-frame pop-anim">
+                <div class="launcher-preview launcher-preview-lab" aria-hidden="true">
+                    <svg viewBox="0 0 120 120" class="mini-skeleton">
+                        <g class="bones">
+                            <line x1="60" y1="34" x2="60" y2="66"/>
+                            <line x1="44" y1="40" x2="76" y2="40"/>
+                            <line x1="44" y1="40" x2="30" y2="22"/>
+                            <line x1="76" y1="40" x2="92" y2="54"/>
+                            <line x1="50" y1="66" x2="70" y2="66"/>
+                            <line x1="50" y1="66" x2="44" y2="96"/>
+                            <line x1="70" y1="66" x2="76" y2="96"/>
+                        </g>
+                        <circle class="head" cx="60" cy="22" r="8"/>
+                        <g class="joints">
+                            <circle cx="44" cy="40" r="2.6"/><circle cx="76" cy="40" r="2.6"/>
+                            <circle cx="30" cy="22" r="2.6"/><circle cx="92" cy="54" r="2.6"/>
+                            <circle cx="50" cy="66" r="2.6"/><circle cx="70" cy="66" r="2.6"/>
+                            <circle cx="44" cy="96" r="2.6"/><circle cx="76" cy="96" r="2.6"/>
+                        </g>
+                    </svg>
+                    <span class="mini-scan"></span>
                 </div>
-
-                <div class="chess-row">
-                    <button type="button" class="pixel-btn chess-btn" id="chess-undo">UNDO</button>
-                    <button type="button" class="pixel-btn chess-btn primary" id="chess-new">NEW GAME</button>
+                <div class="launcher-body">
+                    <p class="mono-label"><b>[ EXPERIMENT 01 ]</b> — BODY TRACKING</p>
+                    <h3 class="launcher-title">Live Lab</h3>
+                    <p class="launcher-copy">Real-time body tracking with your webcam: 33 landmarks, joint angles and gesture detection. Runs fully in your browser.</p>
+                    <div class="web-card-tools">
+                        <span class="tool-badge">MediaPipe</span>
+                        <span class="tool-badge">WebGL</span>
+                        <span class="tool-badge">Webcam</span>
+                    </div>
+                    <button type="button" class="pixel-btn primary" data-open-modal="lab-modal">OPEN LAB →</button>
                 </div>
-            </aside>
-        </div>
-    </section>
-
-    <!-- LIVE LAB: MediaPipe pose tracking demo -->
-    <section id="lab" class="game-section">
-        <h2 class="section-title">Live Lab</h2>
-        <div class="lab pixel-frame pop-anim">
-            <div class="lab-stage" id="lab-stage">
-                <video id="lab-video" playsinline muted hidden></video>
-                <canvas id="lab-canvas" aria-label="Body tracking preview"></canvas>
-                <div class="lab-overlay" id="lab-overlay">
-                    <p class="mono-label"><b>[ EXPERIMENT 01 ]</b> — BODY TRACKING / MEDIAPIPE</p>
-                    <p class="lab-copy">Turn on your camera and this page tracks 33 body landmarks in real time,
-                        the same tech behind my pose-detection photobooths. Everything runs in your browser —
-                        nothing is recorded or uploaded.</p>
-                    <button type="button" class="pixel-btn primary" id="lab-start">ENABLE CAMERA</button>
-                    <p class="lab-status" id="lab-status" role="status"></p>
-                </div>
-            </div>
-            <aside class="lab-readout">
-                <p class="mono-label"><b>[ READOUT ]</b></p>
-                <dl>
-                    <div>
-                        <dt>MODE</dt>
-                        <dd id="lab-mode">DEMO</dd>
-                    </div>
-                    <div>
-                        <dt>MODEL</dt>
-                        <dd>POSE LANDMARKER LITE</dd>
-                    </div>
-                    <div>
-                        <dt>FPS</dt>
-                        <dd id="lab-fps">--</dd>
-                    </div>
-                    <div>
-                        <dt>LANDMARKS</dt>
-                        <dd id="lab-points">--</dd>
-                    </div>
-                    <div>
-                        <dt>L ELBOW</dt>
-                        <dd id="lab-lelbow">--</dd>
-                    </div>
-                    <div>
-                        <dt>R ELBOW</dt>
-                        <dd id="lab-relbow">--</dd>
-                    </div>
-                    <div>
-                        <dt>L KNEE</dt>
-                        <dd id="lab-lknee">--</dd>
-                    </div>
-                    <div>
-                        <dt>R KNEE</dt>
-                        <dd id="lab-rknee">--</dd>
-                    </div>
-                    <div>
-                        <dt>GESTURE</dt>
-                        <dd id="lab-gesture">--</dd>
-                    </div>
-                </dl>
-                <button type="button" class="pixel-btn secondary" id="lab-stop" hidden>STOP CAMERA</button>
-            </aside>
+            </article>
         </div>
     </section>
 
@@ -907,6 +868,119 @@
         </div>
     </div>
 
+    <!-- HOLO CHESS (modal) -->
+    <div class="app-modal" id="chess-modal" role="dialog" aria-modal="true" aria-labelledby="chess-modal-title" hidden>
+        <div class="cv-modal-backdrop" data-close-modal></div>
+        <div class="app-modal-box pixel-frame">
+            <div class="cv-modal-header">
+                <h3 class="pixel-heading" id="chess-modal-title">HOLO CHESS</h3>
+                <button type="button" class="pixel-btn secondary" data-close-modal aria-label="Close">×</button>
+            </div>
+            <div class="app-modal-body">
+            <div class="chess">
+                <div class="chess-board-wrap">
+                    <canvas id="chess-board" width="448" height="448" aria-label="Chess board"></canvas>
+                </div>
+                <aside class="chess-panel">
+                    <p class="chess-label" id="chess-players">P1 VS CPU</p>
+                    <div class="chess-status" id="chess-status" role="status">YOUR MOVE</div>
+        
+                    <div class="chess-row">
+                        <button type="button" class="pixel-btn chess-btn active" data-chess-mode="cpu">VS CPU</button>
+                        <button type="button" class="pixel-btn chess-btn" data-chess-mode="pvp">2 PLAYER</button>
+                    </div>
+                    <button type="button" class="pixel-btn chess-btn" id="chess-level">LEVEL: NORMAL</button>
+        
+                    <div class="chess-captured">
+                        <p class="chess-label">TAKEN</p>
+                        <div class="chess-cap" id="chess-cap-w"></div>
+                        <div class="chess-cap" id="chess-cap-b"></div>
+                    </div>
+        
+                    <div class="chess-log-wrap">
+                        <p class="chess-label">MOVES</p>
+                        <ol class="chess-log" id="chess-log"></ol>
+                    </div>
+        
+                    <div class="chess-row">
+                        <button type="button" class="pixel-btn chess-btn" id="chess-undo">UNDO</button>
+                        <button type="button" class="pixel-btn chess-btn primary" id="chess-new">NEW GAME</button>
+                    </div>
+                </aside>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIVE LAB (modal) -->
+    <div class="app-modal" id="lab-modal" role="dialog" aria-modal="true" aria-labelledby="lab-modal-title" hidden>
+        <div class="cv-modal-backdrop" data-close-modal></div>
+        <div class="app-modal-box pixel-frame">
+            <div class="cv-modal-header">
+                <h3 class="pixel-heading" id="lab-modal-title">LIVE LAB — BODY TRACKING</h3>
+                <button type="button" class="pixel-btn secondary" data-close-modal aria-label="Close">×</button>
+            </div>
+            <div class="app-modal-body">
+            <div class="lab">
+                <div class="lab-stage" id="lab-stage">
+                    <video id="lab-video" playsinline muted hidden></video>
+                    <canvas id="lab-canvas" aria-label="Body tracking preview"></canvas>
+                    <div class="lab-overlay" id="lab-overlay">
+                        <p class="mono-label"><b>[ EXPERIMENT 01 ]</b> — BODY TRACKING / MEDIAPIPE</p>
+                        <p class="lab-copy">Turn on your camera and this page tracks 33 body landmarks in real time,
+                            the same tech behind my pose-detection photobooths. Everything runs in your browser —
+                            nothing is recorded or uploaded.</p>
+                        <button type="button" class="pixel-btn primary" id="lab-start">ENABLE CAMERA</button>
+                        <p class="lab-status" id="lab-status" role="status"></p>
+                    </div>
+                </div>
+                <aside class="lab-readout">
+                    <p class="mono-label"><b>[ READOUT ]</b></p>
+                    <dl>
+                        <div>
+                            <dt>MODE</dt>
+                            <dd id="lab-mode">DEMO</dd>
+                        </div>
+                        <div>
+                            <dt>MODEL</dt>
+                            <dd>POSE LANDMARKER LITE</dd>
+                        </div>
+                        <div>
+                            <dt>FPS</dt>
+                            <dd id="lab-fps">--</dd>
+                        </div>
+                        <div>
+                            <dt>LANDMARKS</dt>
+                            <dd id="lab-points">--</dd>
+                        </div>
+                        <div>
+                            <dt>L ELBOW</dt>
+                            <dd id="lab-lelbow">--</dd>
+                        </div>
+                        <div>
+                            <dt>R ELBOW</dt>
+                            <dd id="lab-relbow">--</dd>
+                        </div>
+                        <div>
+                            <dt>L KNEE</dt>
+                            <dd id="lab-lknee">--</dd>
+                        </div>
+                        <div>
+                            <dt>R KNEE</dt>
+                            <dd id="lab-rknee">--</dd>
+                        </div>
+                        <div>
+                            <dt>GESTURE</dt>
+                            <dd id="lab-gesture">--</dd>
+                        </div>
+                    </dl>
+                    <button type="button" class="pixel-btn secondary" id="lab-stop" hidden>STOP CAMERA</button>
+                </aside>
+            </div>
+            </div>
+        </div>
+    </div>
+
     <!-- CV VIEWER (view only, rendered with PDF.js) -->
     <div class="cv-modal" id="cv-modal" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title" hidden>
         <div class="cv-modal-backdrop" data-cv-close></div>
@@ -924,7 +998,7 @@
 
     <!-- Vanilla Motion script directly from Framer CDN -->
     <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
-    <script src="HomePageAnimation.Js?v=3.3.0"></script>
+    <script src="HomePageAnimation.Js?v=3.4.0"></script>
 </body>
 
 </html>

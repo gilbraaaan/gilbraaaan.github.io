@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     initChess();
     initPoseLab();
+    initAppModals();
     initCvViewer();
     initProjectGalleries();
 
@@ -204,7 +205,7 @@ function initBlueprint(withPointer, reduceMotion) {
     const MAJOR = 120;         // must match the major grid in Homepage.css
     const RULER = 16;          // ruler thickness (px)
     const POINT_LIFE = 1400;   // ms a click marker stays visible
-    const MEASURE = '.gallery-item, .web-card, .card, .item-slot, .title-block, .contact-box, .pixel-btn';
+    const MEASURE = '.gallery-item, .web-card, .card, .item-slot, .title-block, .contact-box, .launcher, .pixel-btn';
 
     const ACCENT = '111, 211, 255';
     const MARK = '255, 138, 61';
@@ -419,14 +420,14 @@ function initBlueprint(withPointer, reduceMotion) {
         mouse = { x: e.clientX, y: e.clientY };
         const t = e.target.closest ? e.target.closest(MEASURE) : null;
         // Skip elements inside open popups
-        target = t && !t.closest('.project-modal, .cv-modal') ? t : null;
+        target = t && !t.closest('.project-modal, .cv-modal, .app-modal') ? t : null;
         if (hudX) hudX.textContent = String(e.clientX).padStart(4, '0');
         if (hudY) hudY.textContent = String(Math.round(e.clientY + window.scrollY)).padStart(4, '0');
         request();
     });
 
     document.addEventListener('mousedown', (e) => {
-        if (e.target.closest('.project-modal, .cv-modal, .chess')) return;
+        if (e.target.closest('.project-modal, .cv-modal, .app-modal')) return;
         points.push({ x: e.clientX, y: e.clientY, sy: window.scrollY, t: performance.now(), n: ++pointCount });
         request();
     });
@@ -1134,6 +1135,10 @@ function initChess() {
     undoBtn.addEventListener('click', undo);
     newBtn.addEventListener('click', () => { if (!thinking) reset(); });
 
+    // The board lives in a popup: its size is only known once the popup is open
+    const chessModal = document.getElementById('chess-modal');
+    if (chessModal) chessModal.addEventListener('modal:open', resize);
+
     window.addEventListener('resize', resize);
     resize();
     reset();
@@ -1152,6 +1157,7 @@ function initPoseLab() {
     const stopBtn = document.getElementById('lab-stop');
     const overlay = document.getElementById('lab-overlay');
     const status = document.getElementById('lab-status');
+    const labModal = document.getElementById('lab-modal');
     if (!stage || !canvas || !video) return;
 
     const VISION_URL = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs';
@@ -1453,6 +1459,13 @@ function initPoseLab() {
                 }
             }
 
+            // Popup closed while the camera/model was loading: release the camera
+            if (labModal && labModal.hidden) {
+                stopCamera();
+                status.textContent = '';
+                return;
+            }
+
             mode = 'live';
             fps = 0;
             overlay.hidden = true;
@@ -1490,8 +1503,59 @@ function initPoseLab() {
         if (visible) start();
     }, { threshold: 0.05 }).observe(stage);
 
+    // Lives in a popup: size the canvas when it opens, free the camera when it closes
+    if (labModal) {
+        labModal.addEventListener('modal:open', resize);
+        labModal.addEventListener('modal:close', () => {
+            stopCamera();
+            status.textContent = '';
+        });
+    }
+
     window.addEventListener('resize', resize);
     resize();
+}
+
+// ===== APP MODALS (Holo Chess / Live Lab) =====
+// Buttons with data-open-modal="<id>" open the matching .app-modal. The modal
+// element receives 'modal:open' / 'modal:close' events so each app can resize
+// its canvas or release the camera.
+function initAppModals() {
+    let current = null;
+    let opener = null;
+
+    function open(modal, trigger) {
+        if (current) close();
+        current = modal;
+        opener = trigger || null;
+        modal.hidden = false;
+        document.body.classList.add('cv-open');
+        modal.dispatchEvent(new Event('modal:open'));
+        const closeBtn = modal.querySelector('.cv-modal-header [data-close-modal]');
+        if (closeBtn) closeBtn.focus({ preventScroll: true });
+    }
+
+    function close() {
+        if (!current) return;
+        const modal = current;
+        current = null;
+        modal.hidden = true;
+        document.body.classList.remove('cv-open');
+        modal.dispatchEvent(new Event('modal:close'));
+        if (opener) opener.focus({ preventScroll: true });
+        opener = null;
+    }
+
+    document.querySelectorAll('[data-open-modal]').forEach(btn => {
+        const modal = document.getElementById(btn.dataset.openModal);
+        if (modal) btn.addEventListener('click', () => open(modal, btn));
+    });
+    document.querySelectorAll('.app-modal [data-close-modal]').forEach(el => {
+        el.addEventListener('click', close);
+    });
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && current) close();
+    });
 }
 
 // ===== CV VIEWER =====

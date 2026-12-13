@@ -1002,6 +1002,230 @@ img {
     }
 }
 
+/* ===== PLAYGROUND LAUNCHERS ===== */
+.launcher-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.launcher {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.launcher:hover {
+    border-color: var(--bp-border-strong);
+    box-shadow: 0 0 32px rgba(111, 211, 255, 0.12);
+}
+
+.launcher-preview {
+    position: relative;
+    aspect-ratio: 16 / 7;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 60%, rgba(111, 211, 255, 0.14), transparent 65%),
+        #071328;
+    border-bottom: 1px solid var(--bp-border);
+}
+
+/* Chess preview: tilted checkerboard with two glowing pieces */
+.launcher-preview-chess {
+    perspective: 520px;
+}
+
+.mini-board {
+    width: 46%;
+    aspect-ratio: 1;
+    background: repeating-conic-gradient(rgba(111, 211, 255, 0.32) 0 25%, rgba(10, 30, 60, 0.9) 0 50%) 0 0 / 25% 25%;
+    border: 1px solid rgba(111, 211, 255, 0.55);
+    box-shadow: 0 0 30px rgba(111, 211, 255, 0.25);
+    transform: rotateX(58deg) rotateZ(-8deg);
+    transition: transform 0.5s ease;
+}
+
+.launcher:hover .mini-board {
+    transform: rotateX(52deg) rotateZ(4deg);
+}
+
+.mini-piece {
+    position: absolute;
+    width: 16px;
+    height: 34px;
+    border-radius: 8px 8px 3px 3px;
+    bottom: 42%;
+}
+
+.mini-w {
+    left: 43%;
+    background: linear-gradient(#f4f8ff, #9fb4d6);
+    box-shadow: 0 0 14px rgba(111, 211, 255, 0.85);
+}
+
+.mini-b {
+    left: 55%;
+    bottom: 50%;
+    background: linear-gradient(#3a4a66, #0b1424);
+    border: 1px solid rgba(255, 138, 61, 0.7);
+    box-shadow: 0 0 14px rgba(255, 138, 61, 0.75);
+}
+
+/* Lab preview: skeleton with a scanning line */
+.mini-skeleton {
+    position: absolute;
+    top: 8%;
+    left: 50%;
+    height: 84%;
+    width: auto;
+    transform: translateX(-50%);
+    overflow: visible;
+}
+
+.mini-skeleton .bones line {
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 4px rgba(111, 211, 255, 0.8));
+}
+
+.mini-skeleton .head {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+}
+
+.mini-skeleton .joints circle {
+    fill: var(--mark);
+}
+
+.mini-scan {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    box-shadow: 0 0 12px var(--accent);
+    animation: miniScan 3.2s linear infinite;
+}
+
+@keyframes miniScan {
+    from {
+        top: 0;
+    }
+
+    to {
+        top: 100%;
+    }
+}
+
+.launcher-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 20px 22px 22px;
+    flex: 1;
+}
+
+.launcher-title {
+    font-family: var(--font-sans);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+}
+
+.launcher-copy {
+    color: var(--ink-dim);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.launcher-body .pixel-btn {
+    margin-top: auto;
+}
+
+.launcher-body .web-card-tools {
+    margin-bottom: 6px;
+}
+
+/* ===== APP MODALS (chess / lab popups) ===== */
+.app-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.app-modal-box {
+    position: relative;
+    width: 100%;
+    max-width: 1180px;
+    max-height: 94vh;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 24px 24px;
+    background: var(--bp-panel-solid);
+    animation: popIn 0.25s ease-out;
+}
+
+.app-modal-body {
+    overflow-y: auto;
+    flex: 1;
+    min-height: 0;
+}
+
+/* Keep the whole board on screen on short desktop windows */
+.app-modal .chess {
+    grid-template-columns: minmax(0, min(560px, calc(94vh - 130px))) minmax(240px, 320px);
+    justify-content: center;
+}
+
+@media (max-width: 960px) {
+    .app-modal .chess {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .launcher-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .launcher-body {
+        padding: 16px;
+    }
+
+    .launcher-title {
+        font-size: 1.3rem;
+    }
+
+    /* Popups go full screen on phones */
+    .app-modal {
+        padding: 0;
+    }
+
+    .app-modal-box {
+        max-width: none;
+        height: 100vh;
+        height: 100dvh;
+        max-height: none;
+        padding: 12px 12px 16px;
+    }
+
+    .app-modal-box::before {
+        display: none;
+    }
+}
+
 /* ===== STACK / TOOLS ===== */
 .inventory-container {
     width: 100%;
