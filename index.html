@@ -11,7 +11,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="Homepage.css?v=3.1.0">
+    <link rel="stylesheet" href="Homepage.css?v=3.3.0">
 </head>
 
 <body>
@@ -20,6 +20,7 @@
     <header class="hud-bar">
         <a href="#hero" class="hud-brand"><span class="hud-mark" aria-hidden="true"></span>AGIL<span class="hud-dim">.DEV</span></a>
         <nav class="hud-nav">
+            <a href="#chess">PLAY</a>
             <a href="#lab">LAB</a>
             <a href="#projects">WORK</a>
             <a href="#skills">STACK</a>
@@ -119,6 +120,42 @@
                         <dd>2026.12</dd>
                     </div>
                 </dl>
+            </aside>
+        </div>
+    </section>
+
+    <!-- HOLO CHESS -->
+    <section id="chess" class="game-section">
+        <h2 class="section-title">Holo Chess</h2>
+        <div class="chess pixel-frame pop-anim">
+            <div class="chess-board-wrap">
+                <canvas id="chess-board" width="448" height="448" aria-label="Chess board"></canvas>
+            </div>
+            <aside class="chess-panel">
+                <p class="chess-label" id="chess-players">P1 VS CPU</p>
+                <div class="chess-status" id="chess-status" role="status">YOUR MOVE</div>
+
+                <div class="chess-row">
+                    <button type="button" class="pixel-btn chess-btn active" data-chess-mode="cpu">VS CPU</button>
+                    <button type="button" class="pixel-btn chess-btn" data-chess-mode="pvp">2 PLAYER</button>
+                </div>
+                <button type="button" class="pixel-btn chess-btn" id="chess-level">LEVEL: NORMAL</button>
+
+                <div class="chess-captured">
+                    <p class="chess-label">TAKEN</p>
+                    <div class="chess-cap" id="chess-cap-w"></div>
+                    <div class="chess-cap" id="chess-cap-b"></div>
+                </div>
+
+                <div class="chess-log-wrap">
+                    <p class="chess-label">MOVES</p>
+                    <ol class="chess-log" id="chess-log"></ol>
+                </div>
+
+                <div class="chess-row">
+                    <button type="button" class="pixel-btn chess-btn" id="chess-undo">UNDO</button>
+                    <button type="button" class="pixel-btn chess-btn primary" id="chess-new">NEW GAME</button>
+                </div>
             </aside>
         </div>
     </section>
@@ -887,7 +924,7 @@
 
     <!-- Vanilla Motion script directly from Framer CDN -->
     <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
-    <script src="HomePageAnimation.Js?v=3.1.0"></script>
+    <script src="HomePageAnimation.Js?v=3.3.0"></script>
 </body>
 
 </html>

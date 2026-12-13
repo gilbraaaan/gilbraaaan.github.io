@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
         window.matchMedia('(prefers-reduced-motion: reduce)').matches
     );
 
+    initChess();
     initPoseLab();
     initCvViewer();
     initProjectGalleries();
@@ -425,7 +426,7 @@ function initBlueprint(withPointer, reduceMotion) {
     });
 
     document.addEventListener('mousedown', (e) => {
-        if (e.target.closest('.project-modal, .cv-modal')) return;
+        if (e.target.closest('.project-modal, .cv-modal, .chess')) return;
         points.push({ x: e.clientX, y: e.clientY, sy: window.scrollY, t: performance.now(), n: ++pointCount });
         request();
     });
@@ -498,6 +499,645 @@ function initScramble(reduceMotion) {
         });
     }, { threshold: 0.6 });
     els.forEach(el => io.observe(el));
+}
+
+// ===== HOLO CHESS =====
+// Full rules (castling, en passant, promotion to queen, check / mate /
+// stalemate), a small alpha-beta CPU, and futuristic vector pieces: light
+// glass with a cyan glow for White, dark glass with an orange glow for Black.
+// The canvas is rendered at device-pixel resolution so it stays sharp.
+function initChess() {
+    const canvas = document.getElementById('chess-board');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const statusEl = document.getElementById('chess-status');
+    const playersEl = document.getElementById('chess-players');
+    const logEl = document.getElementById('chess-log');
+    const capW = document.getElementById('chess-cap-w');
+    const capB = document.getElementById('chess-cap-b');
+    const levelBtn = document.getElementById('chess-level');
+    const undoBtn = document.getElementById('chess-undo');
+    const newBtn = document.getElementById('chess-new');
+    const modeBtns = document.querySelectorAll('[data-chess-mode]');
+
+    const ANIM_MS = 160;
+    const COLORS = {
+        light: '#14305c', dark: '#0c1f40',
+        grid: 'rgba(111, 211, 255, 0.12)',
+        accent: '#6fd3ff', mark: '#ff8a3d', check: '#ff4d5e',
+        coord: 'rgba(159, 180, 214, 0.65)'
+    };
+
+    // Piece silhouettes in a 100 x 100 box (SVG path syntax). Every piece
+    // also gets the shared base. The knight's eye is a hole (evenodd).
+    const BASE = 'M24 80 H76 Q80 80 80 84 V90 Q80 94 76 94 H24 Q20 94 20 90 V84 Q20 80 24 80 Z';
+    const SHAPES = {
+        p: 'M38 32 A12 12 0 1 0 62 32 A12 12 0 1 0 38 32 Z M41 46 H59 L66 80 H34 Z',
+        r: 'M30 16 H40 V24 H45 V16 H55 V24 H60 V16 H70 V32 L66 36 V68 L72 80 H28 L34 68 V36 L30 32 Z',
+        n: 'M30 80 C30 64 38 56 46 50 L34 50 C28 50 24 44 27 38 L42 22 L44 12 L52 20 C64 22 74 36 72 56 L70 80 Z ' +
+            'M49 31 A3.5 3.5 0 1 0 56 31 A3.5 3.5 0 1 0 49 31 Z',
+        b: 'M45 9 A5 5 0 1 0 55 9 A5 5 0 1 0 45 9 Z M50 16 C62 26 66 40 60 54 H40 C34 40 38 26 50 16 Z ' +
+            'M38 58 H62 V64 H38 Z M40 64 H60 L66 80 H34 Z',
+        q: 'M18 28 A4 4 0 1 0 26 28 A4 4 0 1 0 18 28 Z M34 24 A4 4 0 1 0 42 24 A4 4 0 1 0 34 24 Z ' +
+            'M46 18 A4 4 0 1 0 54 18 A4 4 0 1 0 46 18 Z M58 24 A4 4 0 1 0 66 24 A4 4 0 1 0 58 24 Z ' +
+            'M74 28 A4 4 0 1 0 82 28 A4 4 0 1 0 74 28 Z ' +
+            'M22 31 L34 58 L38 27 L46 56 L50 22 L54 56 L62 27 L66 58 L78 31 L70 66 H30 Z M32 66 H68 L72 80 H28 Z',
+        k: 'M46 4 H54 V12 H62 V20 H54 V28 H46 V20 H38 V12 H46 Z M30 34 C36 29 64 29 70 34 L64 66 H36 Z ' +
+            'M32 66 H68 V71 H32 Z M34 71 H66 L72 80 H28 Z'
+    };
+    const DETAIL = { b: 'M55 27 L45 41' };   // bishop mitre slit
+    const paths = {};
+    function path(kind) {
+        if (!paths[kind]) {
+            paths[kind] = {
+                body: new Path2D(SHAPES[kind] + ' ' + BASE),
+                detail: DETAIL[kind] ? new Path2D(DETAIL[kind]) : null
+            };
+        }
+        return paths[kind];
+    }
+
+    const VALUE = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 0 };
+    const KNIGHT = [[-2, -1], [-2, 1], [-1, -2], [-1, 2], [1, -2], [1, 2], [2, -1], [2, 1]];
+    const KING = [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]];
+    const ROOK_DIRS = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+    const BISHOP_DIRS = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
+
+    const isWhite = p => p && p === p.toUpperCase();
+    const colorOf = p => (p ? (isWhite(p) ? 'w' : 'b') : null);
+    const onBoard = (r, c) => r >= 0 && r < 8 && c >= 0 && c < 8;
+    const name = sq => 'abcdefgh'[sq % 8] + (8 - Math.floor(sq / 8));
+
+    // --- Rules ---
+    function initialState() {
+        const back = 'rnbqkbnr';
+        const b = new Array(64).fill('');
+        for (let c = 0; c < 8; c++) {
+            b[c] = back[c];
+            b[8 + c] = 'p';
+            b[48 + c] = 'P';
+            b[56 + c] = back[c].toUpperCase();
+        }
+        return { b, turn: 'w', castle: { K: true, Q: true, k: true, q: true }, ep: -1 };
+    }
+
+    function attacked(b, sq, by) {
+        const r = Math.floor(sq / 8), c = sq % 8;
+        const own = p => p && colorOf(p) === by;
+        // Pawns
+        const pr = by === 'w' ? r + 1 : r - 1;
+        for (const dc of [-1, 1]) {
+            if (onBoard(pr, c + dc)) {
+                const p = b[pr * 8 + c + dc];
+                if (own(p) && p.toLowerCase() === 'p') return true;
+            }
+        }
+        for (const [dr, dc] of KNIGHT) {
+            if (onBoard(r + dr, c + dc)) {
+                const p = b[(r + dr) * 8 + c + dc];
+                if (own(p) && p.toLowerCase() === 'n') return true;
+            }
+        }
+        for (const [dr, dc] of KING) {
+            if (onBoard(r + dr, c + dc)) {
+                const p = b[(r + dr) * 8 + c + dc];
+                if (own(p) && p.toLowerCase() === 'k') return true;
+            }
+        }
+        const slide = (dirs, kinds) => dirs.some(([dr, dc]) => {
+            let rr = r + dr, cc = c + dc;
+            while (onBoard(rr, cc)) {
+                const p = b[rr * 8 + cc];
+                if (p) return own(p) && kinds.includes(p.toLowerCase());
+                rr += dr; cc += dc;
+            }
+            return false;
+        });
+        return slide(ROOK_DIRS, 'rq') || slide(BISHOP_DIRS, 'bq');
+    }
+
+    function kingSq(b, color) {
+        return b.indexOf(color === 'w' ? 'K' : 'k');
+    }
+
+    function inCheck(s, color) {
+        return attacked(s.b, kingSq(s.b, color), color === 'w' ? 'b' : 'w');
+    }
+
+    function pseudoMoves(s) {
+        const { b, turn } = s;
+        const enemy = turn === 'w' ? 'b' : 'w';
+        const moves = [];
+        const add = (from, to, extra) => moves.push(Object.assign({ from, to, piece: b[from], capture: b[to] }, extra));
+
+        for (let sq = 0; sq < 64; sq++) {
+            const p = b[sq];
+            if (!p || colorOf(p) !== turn) continue;
+            const r = Math.floor(sq / 8), c = sq % 8;
+            const kind = p.toLowerCase();
+
+            if (kind === 'p') {
+                const dir = turn === 'w' ? -1 : 1;
+                const startRow = turn === 'w' ? 6 : 1;
+                const lastRow = turn === 'w' ? 0 : 7;
+                const one = (r + dir) * 8 + c;
+                if (onBoard(r + dir, c) && !b[one]) {
+                    add(sq, one, r + dir === lastRow ? { promo: true } : {});
+                    const two = (r + 2 * dir) * 8 + c;
+                    if (r === startRow && !b[two]) add(sq, two, { double: true });
+                }
+                for (const dc of [-1, 1]) {
+                    if (!onBoard(r + dir, c + dc)) continue;
+                    const t = (r + dir) * 8 + c + dc;
+                    if (b[t] && colorOf(b[t]) === enemy) add(sq, t, r + dir === lastRow ? { promo: true } : {});
+                    else if (t === s.ep) add(sq, t, { enPassant: true, capture: turn === 'w' ? 'p' : 'P' });
+                }
+            } else if (kind === 'n' || kind === 'k') {
+                for (const [dr, dc] of kind === 'n' ? KNIGHT : KING) {
+                    if (!onBoard(r + dr, c + dc)) continue;
+                    const t = (r + dr) * 8 + c + dc;
+                    if (!b[t] || colorOf(b[t]) === enemy) add(sq, t);
+                }
+                if (kind === 'k') {
+                    const home = turn === 'w' ? 60 : 4;
+                    const K = turn === 'w' ? 'K' : 'k', Q = turn === 'w' ? 'Q' : 'q';
+                    if (sq === home && !attacked(b, home, enemy)) {
+                        if (s.castle[K] && !b[home + 1] && !b[home + 2] &&
+                            !attacked(b, home + 1, enemy) && !attacked(b, home + 2, enemy)) {
+                            add(sq, home + 2, { castle: 'K' });
+                        }
+                        if (s.castle[Q] && !b[home - 1] && !b[home - 2] && !b[home - 3] &&
+                            !attacked(b, home - 1, enemy) && !attacked(b, home - 2, enemy)) {
+                            add(sq, home - 2, { castle: 'Q' });
+                        }
+                    }
+                }
+            } else {
+                const dirs = kind === 'r' ? ROOK_DIRS : kind === 'b' ? BISHOP_DIRS : ROOK_DIRS.concat(BISHOP_DIRS);
+                for (const [dr, dc] of dirs) {
+                    let rr = r + dr, cc = c + dc;
+                    while (onBoard(rr, cc)) {
+                        const t = rr * 8 + cc;
+                        if (b[t]) {
+                            if (colorOf(b[t]) === enemy) add(sq, t);
+                            break;
+                        }
+                        add(sq, t);
+                        rr += dr; cc += dc;
+                    }
+                }
+            }
+        }
+        return moves;
+    }
+
+    function makeMove(s, m) {
+        const b = s.b.slice();
+        const castle = Object.assign({}, s.castle);
+        const white = s.turn === 'w';
+        b[m.to] = m.promo ? (white ? 'Q' : 'q') : b[m.from];
+        b[m.from] = '';
+        if (m.enPassant) b[m.to + (white ? 8 : -8)] = '';
+        if (m.castle === 'K') { b[m.to - 1] = b[m.to + 1]; b[m.to + 1] = ''; }
+        if (m.castle === 'Q') { b[m.to + 1] = b[m.to - 2]; b[m.to - 2] = ''; }
+
+        if (m.piece === 'K') { castle.K = false; castle.Q = false; }
+        if (m.piece === 'k') { castle.k = false; castle.q = false; }
+        [[63, 'K'], [56, 'Q'], [7, 'k'], [0, 'q']].forEach(([sq, right]) => {
+            if (m.from === sq || m.to === sq) castle[right] = false;
+        });
+
+        return {
+            b, castle,
+            turn: white ? 'b' : 'w',
+            ep: m.double ? (m.from + m.to) / 2 : -1
+        };
+    }
+
+    function legalMoves(s) {
+        return pseudoMoves(s).filter(m => !inCheck(makeMove(s, m), s.turn));
+    }
+
+    // --- CPU (negamax + alpha-beta) ---
+    function evaluate(b) {
+        let score = 0;
+        for (let sq = 0; sq < 64; sq++) {
+            const p = b[sq];
+            if (!p) continue;
+            const kind = p.toLowerCase();
+            const r = Math.floor(sq / 8), c = sq % 8;
+            let v = VALUE[kind];
+            // Small positional bonuses: centre control and pawn advancement
+            const centre = 3.5 - Math.max(Math.abs(3.5 - r), Math.abs(3.5 - c));
+            if (kind === 'n' || kind === 'b') v += centre * 8;
+            if (kind === 'p') v += (isWhite(p) ? 6 - r : r - 1) * 6 + (c > 1 && c < 6 ? centre * 3 : 0);
+            score += isWhite(p) ? v : -v;
+        }
+        return score;
+    }
+
+    function ordered(moves) {
+        return moves.sort((a, b) => (b.capture ? VALUE[b.capture.toLowerCase()] : 0) - (a.capture ? VALUE[a.capture.toLowerCase()] : 0));
+    }
+
+    function negamax(s, depth, alpha, beta, ply) {
+        const sign = s.turn === 'w' ? 1 : -1;
+        if (depth === 0) return sign * evaluate(s.b);
+        const moves = legalMoves(s);
+        if (!moves.length) return inCheck(s, s.turn) ? -100000 + ply : 0;
+        let best = -Infinity;
+        for (const m of ordered(moves)) {
+            const v = -negamax(makeMove(s, m), depth - 1, -beta, -alpha, ply + 1);
+            if (v > best) best = v;
+            if (v > alpha) alpha = v;
+            if (alpha >= beta) break;
+        }
+        return best;
+    }
+
+    function cpuPick(s) {
+        const moves = ordered(legalMoves(s));
+        const depth = level === 'easy' ? 1 : 3;
+        let scored = moves.map(m => ({ m, v: -negamax(makeMove(s, m), depth - 1, -Infinity, Infinity, 1) }));
+        scored.sort((a, b) => b.v - a.v);
+        // Easy level: pick randomly among the decent moves
+        if (level === 'easy') scored = scored.filter(x => x.v >= scored[0].v - 120);
+        else scored = scored.filter(x => x.v === scored[0].v);
+        return scored[Math.floor(Math.random() * scored.length)].m;
+    }
+
+    // --- Piece rendering ---
+    function drawPieceAt(g, p, x, y, size) {
+        const white = isWhite(p);
+        const kind = p.toLowerCase();
+        const { body, detail } = path(kind);
+        const k = size / 100;
+        g.save();
+        g.translate(x, y);
+        g.scale(k, k);
+
+        const grad = g.createLinearGradient(0, 10, 0, 94);
+        if (white) {
+            grad.addColorStop(0, '#ffffff');
+            grad.addColorStop(1, '#a9c3e8');
+        } else {
+            grad.addColorStop(0, '#3a1e0c');
+            grad.addColorStop(1, '#120904');
+        }
+        g.shadowColor = white ? 'rgba(111, 211, 255, 0.85)' : 'rgba(255, 138, 61, 0.9)';
+        g.shadowBlur = 14 * k * 4;
+        g.fillStyle = grad;
+        g.fill(body, kind === 'n' ? 'evenodd' : 'nonzero');
+        g.shadowBlur = 0;
+
+        g.lineJoin = 'round';
+        g.lineWidth = white ? 2.4 : 3;
+        g.strokeStyle = white ? COLORS.accent : COLORS.mark;
+        g.stroke(body);
+
+        if (detail) {
+            g.lineWidth = 3;
+            g.strokeStyle = white ? '#14305c' : COLORS.mark;
+            g.stroke(detail);
+        }
+
+        // Thin highlight line across the base ("hologram" sheen)
+        g.strokeStyle = white ? 'rgba(255, 255, 255, 0.9)' : 'rgba(255, 180, 120, 0.6)';
+        g.lineWidth = 1.5;
+        g.beginPath();
+        g.moveTo(28, 85);
+        g.lineTo(72, 85);
+        g.stroke();
+        g.restore();
+    }
+
+    // Small images for the captured-pieces list
+    const icons = {};
+    'prnbqkPRNBQK'.split('').forEach(p => {
+        const c = document.createElement('canvas');
+        c.width = c.height = 64;
+        const g = c.getContext('2d');
+        if (g && g.translate) drawPieceAt(g, p, 4, 2, 56);
+        icons[p] = c.toDataURL();
+    });
+
+    // --- Game state ---
+    let state, history, log, selected, targets, lastMove, mode = 'cpu', level = 'normal';
+    let anim = null, thinking = false, over = false;
+    let size = 0, SQ = 0;
+
+    function resize() {
+        const dpr = window.devicePixelRatio || 1;
+        size = canvas.clientWidth || 448;
+        SQ = size / 8;
+        canvas.width = Math.round(size * dpr);
+        canvas.height = Math.round(size * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (state) draw();
+    }
+
+    function reset() {
+        state = initialState();
+        history = [];
+        log = [];
+        selected = -1;
+        targets = [];
+        lastMove = null;
+        anim = null;
+        over = false;
+        thinking = false;
+        updateUI();
+        draw();
+    }
+
+    function notation(s, m, next) {
+        let t;
+        if (m.castle) t = m.castle === 'K' ? 'O-O' : 'O-O-O';
+        else {
+            const kind = m.piece.toUpperCase();
+            const cap = m.capture ? 'x' : '';
+            t = kind === 'P' ? (cap ? 'abcdefgh'[m.from % 8] + 'x' : '') + name(m.to) : kind + cap + name(m.to);
+            if (m.promo) t += '=Q';
+        }
+        if (inCheck(next, next.turn)) t += legalMoves(next).length ? '+' : '#';
+        return t;
+    }
+
+    function play(m) {
+        const next = makeMove(state, m);
+        history.push({ state, lastMove, logLen: log.length });
+        log.push({ san: notation(state, m, next), capture: m.capture });
+        state = next;
+        lastMove = m;
+        selected = -1;
+        targets = [];
+        anim = { piece: next.b[m.to], from: m.from, to: m.to, t0: performance.now() };
+        if (m.castle) {
+            const rookTo = m.castle === 'K' ? m.to - 1 : m.to + 1;
+            anim.rook = { piece: next.b[rookTo], from: m.castle === 'K' ? m.to + 1 : m.to - 2, to: rookTo };
+        }
+        if (!legalMoves(state).length) over = true;
+        updateUI();
+        requestAnimationFrame(draw);
+        if (!over && mode === 'cpu' && state.turn === 'b') {
+            thinking = true;
+            updateUI();
+            setTimeout(() => {
+                const reply = cpuPick(state);
+                thinking = false;
+                play(reply);
+            }, 350);
+        }
+    }
+
+    function undo() {
+        if (thinking || !history.length) return;
+        const steps = mode === 'cpu' && state.turn === 'w' && history.length >= 2 ? 2 : 1;
+        let h;
+        for (let i = 0; i < steps; i++) h = history.pop();
+        state = h.state;
+        lastMove = h.lastMove;
+        log.length = h.logLen;
+        selected = -1;
+        targets = [];
+        anim = null;
+        over = false;
+        updateUI();
+        draw();
+    }
+
+    // --- UI ---
+    function updateUI() {
+        const moves = legalMoves(state);
+        const check = inCheck(state, state.turn);
+        const side = state.turn === 'w' ? 'WHITE' : 'ORANGE';
+        let text;
+        if (!moves.length) text = check ? `CHECKMATE — ${state.turn === 'w' ? 'ORANGE' : 'WHITE'} WINS` : 'STALEMATE — DRAW';
+        else if (thinking) text = 'CPU IS THINKING';
+        else if (mode === 'cpu') text = check ? 'CHECK — YOUR MOVE' : 'YOUR MOVE';
+        else text = `${side} TO MOVE${check ? ' — CHECK' : ''}`;
+        statusEl.textContent = text;
+        statusEl.classList.toggle('thinking', thinking);
+
+        playersEl.textContent = mode === 'cpu' ? 'P1 (WHITE) VS CPU (ORANGE)' : 'P1 (WHITE) VS P2 (ORANGE)';
+        modeBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.chessMode === mode));
+        levelBtn.textContent = 'LEVEL: ' + level.toUpperCase();
+        levelBtn.disabled = mode !== 'cpu';
+        undoBtn.disabled = !history.length || thinking;
+
+        // Move list, two plies per row
+        logEl.innerHTML = '';
+        for (let i = 0; i < log.length; i += 2) {
+            const li = document.createElement('li');
+            [log[i], log[i + 1]].forEach(entry => {
+                const span = document.createElement('span');
+                span.textContent = entry ? entry.san : '';
+                li.appendChild(span);
+            });
+            logEl.appendChild(li);
+        }
+        logEl.scrollTop = logEl.scrollHeight;
+
+        // Captured pieces: taken by White (orange pieces) / by Orange (white pieces)
+        [capW, capB].forEach(el => { el.innerHTML = ''; });
+        log.forEach(entry => {
+            if (!entry.capture) return;
+            const img = document.createElement('img');
+            img.src = icons[entry.capture];
+            img.alt = entry.capture;
+            (isWhite(entry.capture) ? capB : capW).appendChild(img);
+        });
+    }
+
+    function squareXY(sq) {
+        return [(sq % 8) * SQ, Math.floor(sq / 8) * SQ];
+    }
+
+    function drawPiece(p, x, y) {
+        const pad = SQ * 0.08;
+        drawPieceAt(ctx, p, x + pad, y + pad * 0.6, SQ - pad * 2);
+    }
+
+    function draw(now = performance.now()) {
+        if (!SQ) return;
+        const checkSq = inCheck(state, state.turn) ? kingSq(state.b, state.turn) : -1;
+        ctx.clearRect(0, 0, size, size);
+
+        // Squares
+        for (let sq = 0; sq < 64; sq++) {
+            const [x, y] = squareXY(sq);
+            const r = Math.floor(sq / 8), c = sq % 8;
+            ctx.fillStyle = (r + c) % 2 ? COLORS.dark : COLORS.light;
+            ctx.fillRect(x, y, SQ, SQ);
+        }
+
+        // Holographic grid lines
+        ctx.strokeStyle = COLORS.grid;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (let i = 1; i < 8; i++) {
+            ctx.moveTo(i * SQ + 0.5, 0); ctx.lineTo(i * SQ + 0.5, size);
+            ctx.moveTo(0, i * SQ + 0.5); ctx.lineTo(size, i * SQ + 0.5);
+        }
+        ctx.stroke();
+
+        // Last move
+        if (lastMove) {
+            [lastMove.from, lastMove.to].forEach(sq => {
+                const [x, y] = squareXY(sq);
+                ctx.fillStyle = 'rgba(111, 211, 255, 0.14)';
+                ctx.fillRect(x, y, SQ, SQ);
+                ctx.strokeStyle = 'rgba(111, 211, 255, 0.45)';
+                ctx.strokeRect(x + 1.5, y + 1.5, SQ - 3, SQ - 3);
+            });
+        }
+
+        // Selected square: glowing frame
+        if (selected >= 0) {
+            const [x, y] = squareXY(selected);
+            ctx.save();
+            ctx.fillStyle = 'rgba(111, 211, 255, 0.2)';
+            ctx.fillRect(x, y, SQ, SQ);
+            ctx.shadowColor = COLORS.accent;
+            ctx.shadowBlur = 12;
+            ctx.strokeStyle = COLORS.accent;
+            ctx.lineWidth = 2;
+            ctx.strokeRect(x + 2, y + 2, SQ - 4, SQ - 4);
+            ctx.restore();
+        }
+
+        // King in check: pulsing red glow under the king
+        if (checkSq >= 0) {
+            const [x, y] = squareXY(checkSq);
+            const pulse = 0.55 + 0.35 * Math.sin(now / 180);
+            const g = ctx.createRadialGradient(x + SQ / 2, y + SQ / 2, 2, x + SQ / 2, y + SQ / 2, SQ * 0.7);
+            g.addColorStop(0, `rgba(255, 77, 94, ${pulse})`);
+            g.addColorStop(1, 'rgba(255, 77, 94, 0)');
+            ctx.fillStyle = g;
+            ctx.fillRect(x, y, SQ, SQ);
+        }
+
+        // Coordinates
+        ctx.fillStyle = COLORS.coord;
+        ctx.font = `500 ${Math.max(9, Math.round(SQ * 0.17))}px "IBM Plex Mono", Consolas, monospace`;
+        for (let i = 0; i < 8; i++) {
+            ctx.fillText('abcdefgh'[i], i * SQ + SQ - SQ * 0.2, size - SQ * 0.07);
+            ctx.fillText(String(8 - i), SQ * 0.06, i * SQ + SQ * 0.22);
+        }
+
+        // Pieces (moving ones are drawn last, tweened)
+        const t = anim ? Math.min(1, (now - anim.t0) / ANIM_MS) : 1;
+        const moving = new Set();
+        if (anim && t < 1) {
+            moving.add(anim.to);
+            if (anim.rook) moving.add(anim.rook.to);
+        }
+        for (let sq = 0; sq < 64; sq++) {
+            const p = state.b[sq];
+            if (p && !moving.has(sq)) drawPiece(p, ...squareXY(sq));
+        }
+
+        // Legal move markers: glowing dot, or a ring around a capturable piece
+        ctx.save();
+        targets.forEach(m => {
+            const [x, y] = squareXY(m.to);
+            const cx = x + SQ / 2, cy = y + SQ / 2;
+            ctx.beginPath();
+            if (state.b[m.to] || m.enPassant) {
+                ctx.shadowColor = COLORS.mark;
+                ctx.shadowBlur = 10;
+                ctx.strokeStyle = COLORS.mark;
+                ctx.lineWidth = 3;
+                ctx.arc(cx, cy, SQ * 0.44, 0, Math.PI * 2);
+                ctx.stroke();
+            } else {
+                ctx.shadowColor = COLORS.accent;
+                ctx.shadowBlur = 10;
+                ctx.fillStyle = 'rgba(111, 211, 255, 0.75)';
+                ctx.arc(cx, cy, SQ * 0.11, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        });
+        ctx.restore();
+
+        if (anim && t < 1) {
+            const ease = 1 - Math.pow(1 - t, 3);
+            [anim, anim.rook].forEach(a => {
+                if (!a) return;
+                const [fx, fy] = squareXY(a.from);
+                const [tx, ty] = squareXY(a.to);
+                drawPiece(a.piece, fx + (tx - fx) * ease, fy + (ty - fy) * ease);
+            });
+        }
+
+        // Outer frame
+        ctx.strokeStyle = 'rgba(111, 211, 255, 0.5)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(0.5, 0.5, size - 1, size - 1);
+
+        if (over) {
+            const mate = inCheck(state, state.turn);
+            const h = SQ * 1.8, y0 = size / 2 - h / 2;
+            ctx.fillStyle = 'rgba(5, 13, 26, 0.82)';
+            ctx.fillRect(0, y0, size, h);
+            ctx.fillStyle = mate ? COLORS.mark : COLORS.accent;
+            ctx.fillRect(0, y0, size, 2);
+            ctx.fillRect(0, y0 + h - 2, size, 2);
+            ctx.textAlign = 'center';
+            ctx.font = `700 ${Math.round(SQ * 0.5)}px Inter, "Segoe UI", sans-serif`;
+            ctx.fillText(mate ? 'CHECKMATE' : 'STALEMATE', size / 2, y0 + h * 0.5);
+            ctx.font = `500 ${Math.max(10, Math.round(SQ * 0.2))}px "IBM Plex Mono", Consolas, monospace`;
+            ctx.fillStyle = '#e8f0ff';
+            ctx.fillText(mate ? `${state.turn === 'w' ? 'ORANGE' : 'WHITE'} WINS — PRESS NEW GAME` : 'DRAW — PRESS NEW GAME',
+                size / 2, y0 + h * 0.78);
+            ctx.textAlign = 'left';
+        }
+
+        // Keep animating while a piece moves or a king is in check (pulse)
+        if ((anim && t < 1) || (checkSq >= 0 && !over)) requestAnimationFrame(draw);
+    }
+
+    // --- Input ---
+    canvas.addEventListener('click', (e) => {
+        if (over || thinking) return;
+        if (mode === 'cpu' && state.turn !== 'w') return;
+        const rect = canvas.getBoundingClientRect();
+        const c = Math.floor((e.clientX - rect.left) / rect.width * 8);
+        const r = Math.floor((e.clientY - rect.top) / rect.height * 8);
+        if (!onBoard(r, c)) return;
+        const sq = r * 8 + c;
+
+        const move = targets.find(m => m.to === sq);
+        if (move) {
+            play(move);
+            return;
+        }
+        if (state.b[sq] && colorOf(state.b[sq]) === state.turn) {
+            selected = sq;
+            targets = legalMoves(state).filter(m => m.from === sq);
+        } else {
+            selected = -1;
+            targets = [];
+        }
+        draw();
+    });
+
+    modeBtns.forEach(btn => btn.addEventListener('click', () => {
+        if (thinking || mode === btn.dataset.chessMode) return;
+        mode = btn.dataset.chessMode;
+        reset();
+    }));
+    levelBtn.addEventListener('click', () => {
+        level = level === 'normal' ? 'easy' : 'normal';
+        updateUI();
+    });
+    undoBtn.addEventListener('click', undo);
+    newBtn.addEventListener('click', () => { if (!thinking) reset(); });
+
+    window.addEventListener('resize', resize);
+    resize();
+    reset();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => draw());
 }
 
 // ===== LIVE LAB: POSE TRACKING =====
