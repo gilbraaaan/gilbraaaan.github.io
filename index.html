@@ -11,7 +11,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="Homepage.css?v=3.4.0">
+    <link rel="stylesheet" href="Homepage.css?v=3.4.1">
 </head>
 
 <body>
@@ -64,9 +64,6 @@
                         class="pixel-btn primary sprite-hover">
                         <span class="btn-text">HIRE ME →</span>
                     </a>
-                <button type="button" class="pixel-btn secondary sprite-hover" id="cv-open">
-                    <span class="btn-text">VIEW CV</span>
-                </button>
                 <a href="https://sketchfab.com/onelanceman/models" target="_blank"
                     class="pixel-btn secondary sprite-hover">
                     <span class="btn-text">3D MODEL</span>
@@ -981,24 +978,9 @@
         </div>
     </div>
 
-    <!-- CV VIEWER (view only, rendered with PDF.js) -->
-    <div class="cv-modal" id="cv-modal" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title" hidden>
-        <div class="cv-modal-backdrop" data-cv-close></div>
-        <div class="cv-modal-box pixel-frame">
-            <div class="cv-modal-header">
-                <h3 class="pixel-heading" id="cv-modal-title">CURRICULUM VITAE</h3>
-                <button type="button" class="pixel-btn secondary cv-close-btn" data-cv-close
-                    aria-label="Close CV">×</button>
-            </div>
-            <div class="cv-modal-body" id="cv-pages">
-                <p class="cv-loading blink-slow">LOADING...</p>
-            </div>
-        </div>
-    </div>
-
     <!-- Vanilla Motion script directly from Framer CDN -->
     <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
-    <script src="HomePageAnimation.Js?v=3.4.0"></script>
+    <script src="HomePageAnimation.Js?v=3.4.1"></script>
 </body>
 
 </html>
