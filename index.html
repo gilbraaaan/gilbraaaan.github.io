@@ -5,125 +5,206 @@
     <meta charset="UTF-8">
     <link rel="icon" type="image/svg+xml" href="/UI UX/joystick.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>M Gilbran EP — Creative Technologist</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="Homepage.css?v=3.4.1">
+    <title>M. Gilbran EP — Creative Technologist</title>
+    <meta name="description" content="Explore Gilbran’s interactive installations, arcade games and Web AR projects. Try browser demos and see the hardware behind them.">
+    <link rel="preload" href="vendor/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="Homepage.css?v=6">
+    <script>
+        try {
+            const theme = localStorage.getItem('gilbran-theme');
+            if (['paper', 'dark'].includes(theme)) document.documentElement.dataset.theme = theme;
+        } catch {}
+    </script>
 </head>
 
 <body>
-
-    <!-- HUD BAR -->
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+        <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+        <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></symbol>
+        <symbol id="layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    </svg>
     <header class="hud-bar">
-        <a href="#hero" class="hud-brand"><span class="hud-mark" aria-hidden="true"></span>AGIL<span class="hud-dim">.DEV</span></a>
-        <nav class="hud-nav">
-            <a href="#playground">PLAY</a>
-            <a href="#projects">WORK</a>
-            <a href="#skills">STACK</a>
-            <a href="#contact">CONTACT</a>
-        </nav>
-        <div class="hud-readout">
-            <span>X <b id="hud-x">0000</b> Y <b id="hud-y">0000</b></span>
-            <span>TSK <b id="hud-time">--:--</b></span>
+        <div class="hud-inner">
+            <a href="#hero" class="hud-brand" aria-label="Gilbran home">
+                <svg viewBox="0 0 36 38" fill="currentColor" aria-hidden="true"><path d="M18 0 34 9l-6 3.5L18 7 7 13v12l11 6 10-5.5v-5L18 26l-6-3.5v-7l6-3.5 6 3.5-6 3.4v.3l16-9v19L18 38 1 28V10Z"/></svg>
+                Gilbran<span>.dev</span>
+            </a>
+            <nav class="hud-nav" aria-label="Main navigation" id="navigation">
+                <a href="#projects">Work</a>
+                <a href="#playground">Playground</a>
+                <a href="#archive">Archive</a>
+                <a href="#skills">Stack</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <div class="hud-tools">
+                <button class="terminal-trigger" type="button" aria-label="Open terminal" aria-keyshortcuts="Control+k Meta+k" title="Open terminal">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 7 7-7 7m10-1h8"/></svg><kbd>Ctrl K</kbd>
+                </button>
+                <div class="theme-picker">
+                    <button type="button" class="theme-toggle" title="Change theme" aria-label="Choose theme" aria-expanded="false" aria-controls="themes">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+                    </button>
+                    <div id="themes" hidden>
+                        <button data-theme="blueprint" aria-pressed="true">Blueprint</button>
+                        <button data-theme="paper" aria-pressed="false">Draft paper</button>
+                        <button data-theme="dark" aria-pressed="false">Engineering dark</button>
+                    </div>
+                </div>
+                <button type="button" class="menu-toggle" aria-expanded="false" aria-label="Menu" aria-controls="navigation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+            </div>
         </div>
         <div class="hud-progress"><span id="hud-progress"></span></div>
     </header>
 
-    <!-- HERO -->
+    <main>
     <section id="hero" class="game-section hero">
         <div class="hero-grid">
             <div class="hero-main">
-                <p class="mono-label"><b>[ SHEET 01 ]</b> — PROFILE / INTERACTIVE DEVELOPER</p>
-                <h1 class="hero-name" data-scramble>M. Gilbran EP</h1>
-                <p class="hero-role">Creative Technologist<span class="slash">/</span>Interactive Developer</p>
-                <ul class="hero-specs">
-                    <li>Unity 3D</li>
-                    <li>Web AR</li>
-                    <li>Kiosk &amp; Arcade</li>
-                    <li>Photobooth</li>
-                    <li>Web Apps</li>
-                </ul>
-
-                <div class="dialog-box">
-                    <div class="dialog-text">
-                        <p id="dialog-typing">Hello! my name is M. Gilbran EP (Agil).
-                            I specialize in Unity game development, 2D/3D design, interactive game machines,
-                            photobooth applications, and web development. I enjoy building engaging
-                            interactive experiences that combine creativity, technology,
-                            and user-centered design. Always eager to learn, improve, and
-                            embrace new challenges in game development and digital innovation.
-                        </p>
-                    </div>
-                </div>
-
+                <p class="availability"><span class="status-dot"></span>Available for projects</p>
+                <h1 class="hero-name">M. Gilbran EP<span>.</span></h1>
+                <p class="hero-role">Creative Technologist</p>
+                <p class="hero-intro">I build experiences beyond the screen, from motion-controlled arcade games to interactive installations and Web AR.</p>
                 <div class="button-container">
-                    <a href="https://www.upwork.com/freelancers/~01fce1acd76382204f"
-                        class="pixel-btn primary sprite-hover">
-                        <span class="btn-text">HIRE ME →</span>
-                    </a>
-                <a href="https://sketchfab.com/onelanceman/models" target="_blank"
-                    class="pixel-btn secondary sprite-hover">
-                    <span class="btn-text">3D MODEL</span>
-                </a>
-                <a href="https://linktr.ee/PlaykaraSTD" target="_blank" class="pixel-btn secondary sprite-hover">
-                    <span class="btn-text">PLAY GAMES</span>
-                </a>
-                <a href="PrivacyPolicy.html" target="_blank" class="pixel-btn secondary sprite-hover">
-                    <span class="btn-text">PRIVACY POLICY</span>
-                </a>
+                    <a href="#projects" class="pixel-btn primary">View work <svg class="icon down"><use href="#arrow"/></svg></a>
+                    <a href="#contact" class="pixel-btn secondary">Get in touch <svg class="icon"><use href="#external"/></svg></a>
+                </div>
+                <div class="profile-links">
+                    <a href="https://sketchfab.com/onelanceman/models" target="_blank" rel="noopener">Sketchfab <svg class="icon"><use href="#external"/></svg></a>
+                    <a href="https://linktr.ee/PlaykaraSTD" target="_blank" rel="noopener">Published games <svg class="icon"><use href="#external"/></svg></a>
                 </div>
             </div>
-
-            <!-- Engineering-drawing title block -->
-            <aside class="title-block pixel-frame pop-anim">
-                <div class="title-block-logo">
-                    <div class="radar">
-                        <span class="radar-sweep" aria-hidden="true"></span>
-                        <span class="radar-blip" aria-hidden="true"></span>
-                        <span class="radar-ring" aria-hidden="true"></span>
-                        <span class="radar-ring" aria-hidden="true"></span>
-                        <span class="radar-ring" aria-hidden="true"></span>
-                        <img class="glitch-logo" src="./UI UX/Logo/Logo-Polos4.png" alt="PlaykaraSTD" width="96"
-                            height="96">
-                    </div>
+            <figure class="viewer">
+                <div class="drawing">
+                    <div class="orbit" aria-hidden="true"></div>
+                    <img class="cabinet-poster" src="media/cabinet.png" alt="Technical drawing of a retro racing arcade cabinet">
+                    <canvas id="cabinet" tabindex="0" aria-label="3D arcade cabinet. Drag or press the arrow keys to rotate. Press Home to reset." hidden></canvas>
+                    <svg class="leaders" viewBox="0 0 560 460" aria-hidden="true">
+                        <path d="M210 144 149 93H36M170 239 122 287H22M362 300 423 352H536"/>
+                        <circle cx="210" cy="144" r="3"/><circle cx="170" cy="239" r="3"/><circle cx="362" cy="300" r="3"/>
+                    </svg>
                 </div>
-                <dl>
-                    <div>
-                        <dt>DRAWN BY</dt>
-                        <dd>M. GILBRAN EKA PAWITRA</dd>
-                    </div>
-                    <div>
-                        <dt>ALIAS</dt>
-                        <dd>AGIL</dd>
-                    </div>
-                    <div>
-                        <dt>DISCIPLINE</dt>
-                        <dd>CREATIVE TECHNOLOGY</dd>
-                    </div>
-                    <div>
-                        <dt>BASE</dt>
-                        <dd>TASIKMALAYA, ID</dd>
-                    </div>
-                    <div>
-                        <dt>STATUS</dt>
-                        <dd><span class="status-dot"></span>OPEN FOR PROJECTS</dd>
-                    </div>
-                    <div>
-                        <dt>REV</dt>
-                        <dd>2026.12</dd>
-                    </div>
-                </dl>
-            </aside>
+                <div class="parts" role="group" aria-label="Cabinet parts">
+                    <button type="button" data-part="display" aria-pressed="false" data-info="What players see: kiosk screens, arcade monitors and large LED walls.">01 / Display</button>
+                    <button type="button" data-part="input" aria-pressed="false" data-info="How players take control: arcade buttons, touchscreens, step pads, Kinect or a webcam.">02 / Input</button>
+                    <button type="button" data-part="chassis" aria-pressed="false" data-info="The body that houses it all: the arcade cabinet or kiosk that holds the screen and controls.">03 / Chassis</button>
+                </div>
+                <figcaption>
+                <div class="view-controls" hidden>
+                    <span class="drag-hint"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9C-3 12 2 18 12 18s15-6 6-9M8 14l4 4-4 4M12 3v7"/></svg>Drag to rotate</span>
+                    <button type="button" id="explode" aria-pressed="false"><svg class="icon"><use href="#layers"/></svg>Explode</button>
+                    <button type="button" id="solid" aria-pressed="false"><svg class="icon"><use href="#cube"/></svg>Solid</button>
+                    <button type="button" id="reset-view" title="Reset view" aria-label="Reset view"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 7"/></svg></button>
+                </div>
+                <p class="part-info" id="part-info" role="status">Select a label to see what each part does.</p>
+                </figcaption>
+            </figure>
         </div>
     </section>
 
-    <!-- PLAYGROUND: launchers for the chess game and the pose-tracking lab (open in modals) -->
+    <section id="projects" class="game-section">
+        <div class="section-head"><h2 class="section-title">Featured work</h2><a href="#archive">View archive <svg class="icon"><use href="#arrow"/></svg></a></div>
+            <div class="project-gallery" data-per-page="4">
+                <div class="gallery-grid">
+                    <article data-project="runner" class="gallery-item" tabindex="0" role="button" aria-haspopup="dialog">
+                        <div class="gallery-thumb">
+                            <img src="media/ocbc.jpg" alt="A player controls the OCBC kiosk with body movements">
+                        </div>
+                        <span class="project-type">Motion tracking</span>
+                        <h3 class="gallery-title">OCBC Endless Runner Kiosk<svg class="icon"><use href="#external"/></svg></h3>
+                        <div class="gallery-detail" hidden>
+                            <div class="detail-media">
+                                <video src="./Real-World Deployments/ocbc kiosk.mp4" preload="none"></video>
+                                <img src="./Real-World Deployments/ocbc 1.jpg" alt="OCBC Kiosk result screen"
+                                    loading="lazy">
+                            </div>
+                            <p class="detail-desc">The endless runner game deployed on a vertical kiosk for an OCBC
+                                activation. Players run, dodge, and collect coins to reach their savings goal,
+                                controlled with full-body motion via Kinect, a keyboard, or a step pad. The result
+                                screen shows coins collected against the player's savings goal.</p>
+                            <div class="web-card-tools">
+                                <span class="tool-badge">Unity</span>
+                                <span class="tool-badge">C#</span>
+                                <span class="tool-badge">Kinect</span>
+                                <span class="tool-badge">Step Pad</span>
+                                <span class="tool-badge">Firebase</span>
+                                <span class="tool-badge">Kiosk</span>
+                            </div>
+                        </div>
+                    </article>
+                    <article data-project="reaction" class="gallery-item" tabindex="0" role="button" aria-haspopup="dialog">
+                        <div class="gallery-thumb">
+                            <img src="./Real-World Deployments/f1 Beat Timer.jpg" alt="F1 Race Reflex Challenge"
+                                loading="lazy">
+                        </div>
+                        <span class="project-type">Arcade hardware</span>
+                        <h3 class="gallery-title">F1 Race Reflex Challenge<svg class="icon"><use href="#external"/></svg></h3>
+                        <div class="gallery-detail" hidden>
+                            <div class="detail-media">
+                                <img src="./Real-World Deployments/f1 Beat Timer.jpg" alt="F1 Race Reflex Challenge"
+                                    loading="lazy">
+                            </div>
+                            <p class="detail-desc">A "Beat the Clock" reaction timer installed in a physical arcade
+                                cabinet with arcade buttons. Players race to finish the challenge in the fastest
+                                time, with a live top-3 leaderboard on screen.</p>
+                            <div class="web-card-tools">
+                                <span class="tool-badge">Unity</span>
+                                <span class="tool-badge">C#</span>
+                                <span class="tool-badge">Arcade</span>
+                                <span class="tool-badge">Hardware</span>
+                            </div>
+                        </div>
+                    </article>
+                    <article data-project="wall" class="gallery-item" tabindex="0" role="button" aria-haspopup="dialog">
+                        <div class="gallery-thumb">
+                            <img src="./Real-World Deployments/GIC 1.jpg" alt="GIC Interactive Wall" loading="lazy">
+                        </div>
+                        <span class="project-type">Live installation</span>
+                        <h3 class="gallery-title">GIC Interactive Wall<svg class="icon"><use href="#external"/></svg></h3>
+                        <div class="gallery-detail" hidden>
+                            <div class="detail-media">
+                                <img src="./Real-World Deployments/GIC 1.jpg" alt="GIC Interactive Installation"
+                                    loading="lazy">
+                                <img src="./Real-World Deployments/GIC 2.jpg" alt="GIC LED Wall" loading="lazy">
+                                <img src="./Real-World Deployments/GIC 3.jpg" alt="GIC Installation on site"
+                                    loading="lazy">
+                            </div>
+                            <p class="detail-desc">An interactive installation where visitors submit messages on a
+                                touchscreen kiosk, which then appear live, floating across a large-format LED wall
+                                display at the event venue.</p>
+                            <div class="web-card-tools">
+                                <span class="tool-badge">HTML</span>
+                                <span class="tool-badge">CSS</span>
+                                <span class="tool-badge">JS</span>
+                                <span class="tool-badge">PHP</span>
+                                <span class="tool-badge">Firebase</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="gallery-controls">
+                    <button type="button" class="pixel-btn secondary gallery-prev">← PREV</button>
+                    <span class="gallery-page"></span>
+                    <button type="button" class="pixel-btn secondary gallery-next">NEXT →</button>
+                </div>
+            </div>
+
+
+    </section>
+
     <section id="playground" class="game-section">
-        <h2 class="section-title">Playground</h2>
+        <div class="section-head"><h2 class="section-title">Playground</h2></div>
         <div class="launcher-grid">
+            <article class="launcher pixel-frame pop-anim">
+                <div class="launcher-preview" aria-hidden="true"><div class="lamps"><i></i><i></i><i></i><i></i><i></i></div></div>
+                <div class="launcher-body">
+                    <p class="mono-label"><b>[ 01 ]</b> — ARCADE</p>
+                    <h3 class="launcher-title">Reaction Test</h3>
+                    <p class="launcher-copy">Race the lights in a browser version of my F1 arcade challenge. How fast can you react?</p>
+                    <div class="web-card-tools"><span class="tool-badge">Touch</span><span class="tool-badge">Keyboard</span></div>
+                    <button type="button" class="pixel-btn primary" data-open-modal="reaction-modal">Try the timer →</button>
+                </div>
+            </article>
             <article class="launcher pixel-frame pop-anim">
                 <div class="launcher-preview launcher-preview-chess" aria-hidden="true">
                     <div class="mini-board"></div>
@@ -131,9 +212,9 @@
                     <span class="mini-piece mini-b"></span>
                 </div>
                 <div class="launcher-body">
-                    <p class="mono-label"><b>[ GAME 01 ]</b> — CANVAS / AI ENGINE</p>
+                    <p class="mono-label"><b>[ 02 ]</b> — CANVAS / AI ENGINE</p>
                     <h3 class="launcher-title">Holo Chess</h3>
-                    <p class="launcher-copy">Full chess rules with a built-in alpha-beta engine. Play the CPU on two levels or a friend on the same screen.</p>
+                    <p class="launcher-copy">Play against a friend on one screen or challenge the chess engine at two difficulty levels.</p>
                     <div class="web-card-tools">
                         <span class="tool-badge">Canvas 2D</span>
                         <span class="tool-badge">JavaScript</span>
@@ -165,7 +246,7 @@
                     <span class="mini-scan"></span>
                 </div>
                 <div class="launcher-body">
-                    <p class="mono-label"><b>[ EXPERIMENT 01 ]</b> — BODY TRACKING</p>
+                    <p class="mono-label"><b>[ 03 ]</b> — BODY TRACKING</p>
                     <h3 class="launcher-title">Live Lab</h3>
                     <p class="launcher-copy">Real-time body tracking with your webcam: 33 landmarks, joint angles and gesture detection. Runs fully in your browser.</p>
                     <div class="web-card-tools">
@@ -179,189 +260,15 @@
         </div>
     </section>
 
-    <!-- SKILLS / STACK -->
-    <section id="skills" class="game-section">
-        <h2 class="section-title">STACK</h2>
-
-        <div class="inventory-container">
-            <div class="items-panel pixel-frame pop-anim">
-                <h3 class="pixel-heading">EQUIPPED TOOLS</h3>
-                <div class="inventory-grid">
-                    <div class="item-slot pop-anim" title="Unity">
-                        <svg class="item-icon" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
-                            fill="currentColor">
-                            <title>Unity</title>
-                            <path
-                                d="m12.9288 4.2939 3.7997 2.1929c.1366.077.1415.2905 0 .3675l-4.515 2.6076a.4192.4192 0 0 1-.4246 0L7.274 6.8543c-.139-.0745-.1415-.293 0-.3675l3.7972-2.193V0L1.3758 5.5977V16.793l3.7177-2.1456v-4.3858c-.0025-.1565.1813-.2682.318-.1838l4.5148 2.6076a.4252.4252 0 0 1 .2136.3676v5.2127c.0025.1565-.1813.2682-.3179.1838l-3.7996-2.1929-3.7178 2.1457L12 24l9.6954-5.5977-3.7178-2.1457-3.7996 2.1929c-.1341.082-.3229-.0248-.3179-.1838V13.053c0-.1565.087-.2956.2136-.3676l4.5149-2.6076c.134-.082.3228.0224.3179.1838v4.3858l3.7177 2.1456V5.5977L12.9288 0Z" />
-                        </svg>
-                    </div>
-                    <div class="item-slot pop-anim" title="C#">
-                        <svg class="item-icon" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
-                            fill="currentColor">
-                            <title>C Sharp</title>
-                            <path
-                                d="M1.194 7.543v8.913c0 1.103.588 2.122 1.544 2.674l7.718 4.456a3.086 3.086 0 0 0 3.088 0l7.718-4.456a3.087 3.087 0 0 0 1.544-2.674V7.543a3.084 3.084 0 0 0-1.544-2.673L13.544.414a3.086 3.086 0 0 0-3.088 0L2.738 4.87a3.085 3.085 0 0 0-1.544 2.673Zm5.403 2.914v3.087a.77.77 0 0 0 .772.772.773.773 0 0 0 .772-.772.773.773 0 0 1 1.317-.546.775.775 0 0 1 .226.546 2.314 2.314 0 1 1-4.631 0v-3.087c0-.615.244-1.203.679-1.637a2.312 2.312 0 0 1 3.274 0c.434.434.678 1.023.678 1.637a.769.769 0 0 1-.226.545.767.767 0 0 1-1.091 0 .77.77 0 0 1-.226-.545.77.77 0 0 0-.772-.772.771.771 0 0 0-.772.772Zm12.35 3.087a.77.77 0 0 1-.772.772h-.772v.772a.773.773 0 0 1-1.544 0v-.772h-1.544v.772a.773.773 0 0 1-1.317.546.775.775 0 0 1-.226-.546v-.772H12a.771.771 0 1 1 0-1.544h.772v-1.543H12a.77.77 0 1 1 0-1.544h.772v-.772a.773.773 0 0 1 1.317-.546.775.775 0 0 1 .226.546v.772h1.544v-.772a.773.773 0 0 1 1.544 0v.772h.772a.772.772 0 0 1 0 1.544h-.772v1.543h.772a.776.776 0 0 1 .772.772Zm-3.088-2.315h-1.544v1.543h1.544v-1.543Z" />
-                        </svg>
-                    </div>
-                    <div class="item-slot pop-anim" title="Blender">
-                        <svg class="item-icon" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
-                            fill="currentColor">
-                            <title>Blender</title>
-                            <path
-                                d="M12.51 13.214c.046-.8.438-1.506 1.03-2.006a3.424 3.424 0 0 1 2.212-.79c.85 0 1.631.3 2.211.79.592.5.983 1.206 1.028 2.005.045.823-.285 1.586-.865 2.153a3.389 3.389 0 0 1-2.374.938 3.393 3.393 0 0 1-2.376-.938c-.58-.567-.91-1.33-.865-2.152M7.35 14.831c.006.314.106.922.256 1.398a7.372 7.372 0 0 0 1.593 2.757 8.227 8.227 0 0 0 2.787 2.001 8.947 8.947 0 0 0 3.66.76 8.964 8.964 0 0 0 3.657-.772 8.285 8.285 0 0 0 2.785-2.01 7.428 7.428 0 0 0 1.592-2.762 6.964 6.964 0 0 0 .25-3.074 7.123 7.123 0 0 0-1.016-2.779 7.764 7.764 0 0 0-1.852-2.043h.002L13.566 2.55l-.02-.015c-.492-.378-1.319-.376-1.86.002-.547.382-.609 1.015-.123 1.415l-.001.001 3.126 2.543-9.53.01h-.013c-.788.001-1.545.518-1.695 1.172-.154.665.38 1.217 1.2 1.22V8.9l4.83-.01-8.62 6.617-.034.025c-.813.622-1.075 1.658-.563 2.313.52.667 1.625.668 2.447.004L7.414 14s-.069.52-.063.831zm12.09 1.741c-.97.988-2.326 1.548-3.795 1.55-1.47.004-2.827-.552-3.797-1.538a4.51 4.51 0 0 1-1.036-1.622 4.282 4.282 0 0 1 .282-3.519 4.702 4.702 0 0 1 1.153-1.371c.942-.768 2.141-1.183 3.396-1.185 1.256-.002 2.455.41 3.398 1.175.48.391.87.854 1.152 1.367a4.28 4.28 0 0 1 .522 1.706 4.236 4.236 0 0 1-.239 1.811 4.54 4.54 0 0 1-1.035 1.626" />
-                        </svg>
-                    </div>
-                    <div class="item-slot pop-anim" title="Photoshop">
-                        <svg class="item-icon" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
-                            fill="currentColor">
-                            <title>Adobe Photoshop</title>
-                            <path
-                                d="M9.85 8.42c-.37-.15-.77-.21-1.18-.2-.26 0-.49 0-.68.01-.2-.01-.34 0-.41.01v3.36c.14.01.27.02.39.02h.53c.39 0 .78-.06 1.15-.18.32-.09.6-.28.82-.53.21-.25.31-.59.31-1.03.01-.31-.07-.62-.23-.89-.17-.26-.41-.46-.7-.57zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.899c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.391 11.65c-.399.56-.959.98-1.609 1.22-.68.25-1.43.34-2.25.34-.24 0-.4 0-.5-.01s-.24-.01-.43-.01v3.209c.01.07-.04.131-.11.141H5.52c-.08 0-.12-.041-.12-.131V6.42c0-.07.03-.11.1-.11.17 0 .33 0 .56-.01.24-.01.49-.01.76-.02s.56-.01.87-.02c.31-.01.61-.01.91-.01.82 0 1.5.1 2.06.31.5.17.96.45 1.34.82.32.32.57.71.73 1.14.149.42.229.85.229 1.3.001.86-.199 1.57-.6 2.13zm7.091 3.89c-.28.4-.671.709-1.12.891-.49.209-1.09.318-1.811.318-.459 0-.91-.039-1.359-.129-.35-.061-.7-.17-1.02-.32-.07-.039-.121-.109-.111-.189v-1.74c0-.029.011-.07.041-.09.029-.02.06-.01.09.01.39.23.8.391 1.24.49.379.1.779.15 1.18.15.38 0 .65-.051.83-.141.16-.07.27-.24.27-.42 0-.141-.08-.27-.24-.4-.16-.129-.489-.279-.979-.471-.51-.18-.979-.42-1.42-.719-.31-.221-.569-.51-.761-.85-.159-.32-.239-.67-.229-1.021 0-.43.12-.84.341-1.21.25-.4.619-.72 1.049-.92.469-.239 1.059-.349 1.769-.349.41 0 .83.03 1.24.09.3.04.59.12.86.23.039.01.08.05.1.09.01.04.02.08.02.12v1.63c0 .04-.02.08-.05.1-.09.02-.14.02-.18 0-.3-.16-.62-.27-.96-.34-.37-.08-.74-.13-1.12-.13-.2-.01-.41.02-.601.07-.129.03-.24.1-.31.2-.05.08-.18-.08.27s.04.18.101.26c.09.11.209.2.34.27.229.12.47.23.709.33.541.18 1.061.43 1.541.73.33.209.6.49.789.83.16.318.24.67.23 1.029.011.471-.129.94-.389 1.331z" />
-                        </svg>
-                    </div>
-                    <div class="item-slot pop-anim" title="Illustrator">
-                        <svg class="item-icon" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
-                            fill="currentColor">
-                            <title>Adobe Illustrator</title>
-                            <path
-                                d="M10.53 10.73c-.1-.31-.19-.61-.29-.92-.1-.31-.19-.6-.27-.89-.08-.28-.15-.54-.22-.78h-.02c-.09.43-.2.86-.34 1.29-.15.48-.3.98-.46 1.48-.14.51-.29.98-.44 1.4h2.54c-.06-.211-.14-.46-.23-.721-.09-.269-.18-.559-.27-.859zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zM14.7 16.83h-2.091c-.069.01-.139-.04-.159-.11l-.82-2.38H7.91l-.76 2.35c-.02.09-.1.15-.19.141H5.08c-.11 0-.14-.061-.11-.18L8.19 7.38c.03-.1.06-.21.1-.33.04-.21.06-.43.06-.65-.01-.05.03-.1.08-.11h2.59c.08 0 .12.03.13.08l3.65 10.3c.03.109 0 .16-.1.16zm3.4-.15c0 .11-.039.16-.129.16H16.01c-.1 0-.15-.061-.15-.16v-7.7c0-.1.041-.14.131-.14h1.98c.09 0 .129.05.129.14v7.7zm-.209-9.03c-.231.24-.571.37-.911.35-.33.01-.65-.12-.891-.35-.23-.25-.35-.58-.34-.92-.01-.34.12-.66.359-.89.242-.23.562-.35.892-.35.391 0 .689.12.91.35.22.24.34.56.33.89.01.34-.11.67-.349.92z" />
-                        </svg>
-                    </div>
-                    <div class="item-slot pop-anim" title="HTML5">
-                        <svg class="item-icon" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
-                            fill="currentColor">
-                            <title>HTML5</title>
-                            <path
-                                d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z" />
-                        </svg>
-                    </div>
-                    <div class="item-slot pop-anim" title="CSS3">
-                        <svg class="item-icon" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
-                            fill="currentColor">
-                            <title>CSS3</title>
-                            <path
-                                d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm17.09 4.413L5.41 4.41l.213 2.622 10.125.002-.255 2.716h-6.64l.24 2.573h6.182l-.366 3.523-2.91.804-2.956-.81-.188-2.11h-2.61l.29 3.855L12 19.288l5.373-1.53L18.59 4.414z" />
-                        </svg>
-                    </div>
-                    <div class="item-slot pop-anim" title="JavaScript">
-                        <svg class="item-icon" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
-                            fill="currentColor">
-                            <title>JavaScript</title>
-                            <path
-                                d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z" />
-                        </svg>
-                    </div>
-                    <div class="item-slot pop-anim" title="Firebase">
-                        <svg class="item-icon" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
-                            fill="currentColor">
-                            <title>Firebase</title>
-                            <path
-                                d="M3.89 15.672L6.255.461A.542.542 0 017.27.288l2.543 4.771zm16.794 3.692l-2.25-14a.54.54 0 00-.919-.295L3.316 19.365l7.856 4.427a1.621 1.621 0 001.588 0zM14.3 7.147l-1.82-3.482a.542.542 0 00-.96 0L3.53 17.984z" />
-                        </svg>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- PROJECTS / LEVEL SELECT -->
-    <section id="projects" class="game-section">
-        <h2 class="section-title">PORTOFOLIO</h2>
-
-        <div class="level-select pixel-frame pop-anim">
-            <H3 class="pixel-heading">Real World Deployments</H3>
+    <section id="archive" class="game-section">
+        <div class="section-head"><h2 class="section-title">Project archive</h2></div>
+        <div class="level-select pixel-frame">
+            <H3 class="pixel-heading">Interactive Apps</H3>
             <div class="project-gallery" data-per-page="4">
                 <div class="gallery-grid">
                     <article class="gallery-item" tabindex="0" role="button" aria-haspopup="dialog">
                         <div class="gallery-thumb">
-                            <video src="./Real-World Deployments/ocbc kiosk.mp4#t=0.5" muted playsinline
-                                preload="metadata"></video>
-                            <span class="gallery-play" aria-hidden="true">PLAY</span>
-                        </div>
-                        <h4 class="gallery-title">OCBC Endless Runner Kiosk</h4>
-                        <div class="gallery-detail" hidden>
-                            <div class="detail-media">
-                                <video src="./Real-World Deployments/ocbc kiosk.mp4" preload="none"></video>
-                                <img src="./Real-World Deployments/ocbc 1.jpg" alt="OCBC Kiosk result screen"
-                                    loading="lazy">
-                            </div>
-                            <p class="detail-desc">The endless runner game deployed on a vertical kiosk for an OCBC
-                                activation. Players run, dodge, and collect coins to reach their savings goal,
-                                controlled with full-body motion via Kinect, a keyboard, or a step pad. The result
-                                screen shows coins collected against the player's savings goal.</p>
-                            <div class="web-card-tools">
-                                <span class="tool-badge">Unity</span>
-                                <span class="tool-badge">C#</span>
-                                <span class="tool-badge">Kinect</span>
-                                <span class="tool-badge">Step Pad</span>
-                                <span class="tool-badge">Firebase</span>
-                                <span class="tool-badge">Kiosk</span>
-                            </div>
-                        </div>
-                    </article>
-                    <article class="gallery-item" tabindex="0" role="button" aria-haspopup="dialog">
-                        <div class="gallery-thumb">
-                            <img src="./Real-World Deployments/f1 Beat Timer.jpg" alt="F1 Race Reflex Challenge"
-                                loading="lazy">
-                        </div>
-                        <h4 class="gallery-title">F1 Race Reflex Challenge</h4>
-                        <div class="gallery-detail" hidden>
-                            <div class="detail-media">
-                                <img src="./Real-World Deployments/f1 Beat Timer.jpg" alt="F1 Race Reflex Challenge"
-                                    loading="lazy">
-                            </div>
-                            <p class="detail-desc">A "Beat the Clock" reaction timer installed in a physical arcade
-                                cabinet with arcade buttons. Players race to finish the challenge in the fastest
-                                time, with a live top-3 leaderboard on screen.</p>
-                            <div class="web-card-tools">
-                                <span class="tool-badge">Unity</span>
-                                <span class="tool-badge">C#</span>
-                                <span class="tool-badge">Arcade</span>
-                                <span class="tool-badge">Hardware</span>
-                            </div>
-                        </div>
-                    </article>
-                    <article class="gallery-item" tabindex="0" role="button" aria-haspopup="dialog">
-                        <div class="gallery-thumb">
-                            <img src="./Real-World Deployments/GIC 2.jpg" alt="GIC Interactive Wall" loading="lazy">
-                        </div>
-                        <h4 class="gallery-title">GIC Interactive Wall</h4>
-                        <div class="gallery-detail" hidden>
-                            <div class="detail-media">
-                                <img src="./Real-World Deployments/GIC 1.jpg" alt="GIC Interactive Installation"
-                                    loading="lazy">
-                                <img src="./Real-World Deployments/GIC 2.jpg" alt="GIC LED Wall" loading="lazy">
-                                <img src="./Real-World Deployments/GIC 3.jpg" alt="GIC Installation on site"
-                                    loading="lazy">
-                            </div>
-                            <p class="detail-desc">An interactive installation where visitors submit messages on a
-                                touchscreen kiosk, which then appear live, floating across a large-format LED wall
-                                display at the event venue.</p>
-                            <div class="web-card-tools">
-                                <span class="tool-badge">HTML</span>
-                                <span class="tool-badge">CSS</span>
-                                <span class="tool-badge">JS</span>
-                                <span class="tool-badge">PHP</span>
-                                <span class="tool-badge">Firebase</span>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-                <div class="gallery-controls">
-                    <button type="button" class="pixel-btn secondary gallery-prev">← PREV</button>
-                    <span class="gallery-page"></span>
-                    <button type="button" class="pixel-btn secondary gallery-next">NEXT →</button>
-                </div>
-            </div>
-
-
-            <H3 class="pixel-heading margin-top-lg">Interactive Apps</H3>
-            <div class="project-gallery" data-per-page="4">
-                <div class="gallery-grid">
-                    <article class="gallery-item" tabindex="0" role="button" aria-haspopup="dialog">
-                        <div class="gallery-thumb">
-                            <img src="./UI UX/Portofolio/MediapipePose.gif" alt="Pose Detection Photobooth"
-                                loading="lazy">
+                            <video class="preview" src="media/mediapipepose.mp4" poster="media/mediapipepose.jpg" aria-label="Pose Detection Photobooth" muted playsinline loop preload="none"></video>
                         </div>
                         <h4 class="gallery-title">Pose Detection Photobooth</h4>
                         <div class="gallery-detail" hidden>
@@ -379,16 +286,13 @@
                     </article>
                     <article class="gallery-item" tabindex="0" role="button" aria-haspopup="dialog">
                         <div class="gallery-thumb">
-                            <img src="./UI UX/Portofolio/ARNEWSPAPER TAKING VIDEO.gif" alt="Web AR Photobooth"
-                                loading="lazy">
+                            <video class="preview" src="media/arnewspaper-taking-video.mp4" poster="media/arnewspaper-taking-video.jpg" aria-label="Web AR Photobooth" muted playsinline loop preload="none"></video>
                         </div>
                         <h4 class="gallery-title">WEB AR PHOTOBOOTH</h4>
                         <div class="gallery-detail" hidden>
                             <div class="detail-media">
-                                <img src="./UI UX/Portofolio/ARNEWSPAPER TAKING VIDEO.gif"
-                                    alt="Web AR Photobooth - taking video" loading="lazy">
-                                <img src="./UI UX/Portofolio/ARNEWSPAPER RESULT WEBAR.gif"
-                                    alt="Web AR Photobooth - AR result" loading="lazy">
+                                <video class="preview" src="media/arnewspaper-taking-video.mp4" poster="media/arnewspaper-taking-video.jpg" aria-label="Web AR Photobooth - taking video" muted playsinline loop preload="none"></video>
+                                <video class="preview" src="media/arnewspaper-result-webar.mp4" poster="media/arnewspaper-result-webar.jpg" aria-label="Web AR Photobooth - AR result" muted playsinline loop preload="none"></video>
                             </div>
                             <p class="detail-desc">A WEB AR project built with Unity, using the MindAR plugin for
                                 image target detection. When an image is detected, a video will appear as the AR
@@ -405,7 +309,7 @@
                     </article>
                     <article class="gallery-item" tabindex="0" role="button" aria-haspopup="dialog">
                         <div class="gallery-thumb">
-                            <img src="./UI UX/Portofolio/Endless Runner.gif" alt="Endless Runner" loading="lazy">
+                            <video class="preview" src="media/endless-runner.mp4" poster="media/endless-runner.jpg" aria-label="Endless Runner" muted playsinline loop preload="none"></video>
                         </div>
                         <h4 class="gallery-title">Endless Runner</h4>
                         <div class="gallery-detail" hidden>
@@ -422,8 +326,7 @@
                     </article>
                     <article class="gallery-item" tabindex="0" role="button" aria-haspopup="dialog">
                         <div class="gallery-thumb">
-                            <img src="./UI UX/Portofolio/Face Controller.gif" alt="F1 Singapore Race Face Controller"
-                                loading="lazy">
+                            <video class="preview" src="media/face-controller.mp4" poster="media/face-controller.jpg" aria-label="F1 Singapore Race Face Controller" muted playsinline loop preload="none"></video>
                         </div>
                         <h4 class="gallery-title">F1 Singapore Race Face Controller</h4>
                         <div class="gallery-detail" hidden>
@@ -441,8 +344,7 @@
                     </article>
                     <article class="gallery-item" tabindex="0" role="button" aria-haspopup="dialog">
                         <div class="gallery-thumb">
-                            <img src="./UI UX/Portofolio/Ribbon Project.gif" alt="Purple Ribbon Photobooth"
-                                loading="lazy">
+                            <video class="preview" src="media/ribbon-project.mp4" poster="media/ribbon-project.jpg" aria-label="Purple Ribbon Photobooth" muted playsinline loop preload="none"></video>
                         </div>
                         <h4 class="gallery-title">Purple Ribbon Photobooth</h4>
                         <div class="gallery-detail" hidden>
@@ -460,7 +362,7 @@
                     </article>
                     <article class="gallery-item" tabindex="0" role="button" aria-haspopup="dialog">
                         <div class="gallery-thumb">
-                            <img src="./UI UX/Portofolio/Tetris.gif" alt="Tetris Kiosk" loading="lazy">
+                            <video class="preview" src="media/tetris.mp4" poster="media/tetris.jpg" aria-label="Tetris Kiosk" muted playsinline loop preload="none"></video>
                         </div>
                         <h4 class="gallery-title">Tetris Kiosk</h4>
                         <div class="gallery-detail" hidden>
@@ -477,7 +379,7 @@
                     </article>
                     <article class="gallery-item" tabindex="0" role="button" aria-haspopup="dialog">
                         <div class="gallery-thumb">
-                            <img src="./UI UX/Portofolio/AlphabetProject.gif" alt="Alphabet Project" loading="lazy">
+                            <video class="preview" src="media/alphabetproject.mp4" poster="media/alphabetproject.jpg" aria-label="Alphabet Project" muted playsinline loop preload="none"></video>
                         </div>
                         <h4 class="gallery-title">Alphabet Project</h4>
                         <div class="gallery-detail" hidden>
@@ -495,7 +397,7 @@
                     </article>
                     <article class="gallery-item" tabindex="0" role="button" aria-haspopup="dialog">
                         <div class="gallery-thumb">
-                            <img src="./UI UX/Portofolio/Porto_MatchGame.gif" alt="Match Game" loading="lazy">
+                            <video class="preview" src="media/porto-matchgame.mp4" poster="media/porto-matchgame.jpg" aria-label="Match Game" muted playsinline loop preload="none"></video>
                         </div>
                         <h4 class="gallery-title">Match Game</h4>
                         <div class="gallery-detail" hidden>
@@ -513,7 +415,7 @@
                     </article>
                     <article class="gallery-item" tabindex="0" role="button" aria-haspopup="dialog">
                         <div class="gallery-thumb">
-                            <img src="./UI UX/Portofolio/Spinning Wheel.gif" alt="Spinning Wheel" loading="lazy">
+                            <video class="preview" src="media/spinning-wheel.mp4" poster="media/spinning-wheel.jpg" aria-label="Spinning Wheel" muted playsinline loop preload="none"></video>
                         </div>
                         <h4 class="gallery-title">Spinning Wheel</h4>
                         <div class="gallery-detail" hidden>
@@ -531,8 +433,7 @@
                     </article>
                     <article class="gallery-item" tabindex="0" role="button" aria-haspopup="dialog">
                         <div class="gallery-thumb">
-                            <img src="./UI UX/Portofolio/Porto_Potato.gif" alt="Potato Dispenser Animation"
-                                loading="lazy">
+                            <video class="preview" src="media/porto-potato.mp4" poster="media/porto-potato.jpg" aria-label="Potato Dispenser Animation" muted playsinline loop preload="none"></video>
                         </div>
                         <h4 class="gallery-title">Potato Dispenser Animation</h4>
                         <div class="gallery-detail" hidden>
@@ -550,7 +451,7 @@
                     </article>
                     <article class="gallery-item" tabindex="0" role="button" aria-haspopup="dialog">
                         <div class="gallery-thumb">
-                            <img src="./UI UX/Portofolio/Porto_Coin.gif" alt="Coin Pusher" loading="lazy">
+                            <video class="preview" src="media/porto-coin.mp4" poster="media/porto-coin.jpg" aria-label="Coin Pusher" muted playsinline loop preload="none"></video>
                         </div>
                         <h4 class="gallery-title">Coin Pusher</h4>
                         <div class="gallery-detail" hidden>
@@ -568,7 +469,7 @@
                     </article>
                     <article class="gallery-item" tabindex="0" role="button" aria-haspopup="dialog">
                         <div class="gallery-thumb">
-                            <img src="./UI UX/Portofolio/Porto_Overdrive.gif" alt="Speed Lines" loading="lazy">
+                            <video class="preview" src="media/porto-overdrive.mp4" poster="media/porto-overdrive.jpg" aria-label="Speed Lines" muted playsinline loop preload="none"></video>
                         </div>
                         <h4 class="gallery-title">Speed Lines</h4>
                         <div class="gallery-detail" hidden>
@@ -652,49 +553,49 @@
             <H3 class="pixel-heading margin-top-lg">3D Models</H3>
             <div class="carousel-wrapper" id="carousel-sketchfab">
                 <div class="carousel-slide active">
-                    <div class="card pixel-border pop-anim"><iframe title="Boxing Ring" frameborder="0" allowfullscreen
+                    <div class="card pixel-border pop-anim"><iframe loading="lazy" title="Boxing Ring" frameborder="0" allowfullscreen
                             web-share
                             src="https://sketchfab.com/models/cb5b1e660c8e4214b41b924db22ad38f/embed"></iframe>
                     </div>
                 </div>
                 <div class="carousel-slide">
-                    <div class="card pixel-border pop-anim"><iframe title="Changi Airport Terminal 5" frameborder="0"
+                    <div class="card pixel-border pop-anim"><iframe loading="lazy" title="Changi Airport Terminal 5" frameborder="0"
                             allowfullscreen web-share
                             src="https://sketchfab.com/models/4e5c35fd500142ceb878aeafb0e69f8c/embed"></iframe>
                     </div>
                 </div>
                 <div class="carousel-slide">
-                    <div class="card pixel-border pop-anim"><iframe title="RABBIT 3D Animated" frameborder="0"
+                    <div class="card pixel-border pop-anim"><iframe loading="lazy" title="RABBIT 3D Animated" frameborder="0"
                             allowfullscreen web-share
                             src="https://sketchfab.com/models/43fbf0a16b5c46789c0b6b5149781be9/embed"></iframe>
                     </div>
                 </div>
                 <div class="carousel-slide">
-                    <div class="card pixel-border pop-anim"><iframe title="Coffee Shop Container Stall" frameborder="0"
+                    <div class="card pixel-border pop-anim"><iframe loading="lazy" title="Coffee Shop Container Stall" frameborder="0"
                             allowfullscreen web-share
                             src="https://sketchfab.com/models/d18470358fef4013b84b357a25377ffb/embed"></iframe>
                     </div>
                 </div>
                 <div class="carousel-slide">
-                    <div class="card pixel-border pop-anim"><iframe title="Old Tricycle Bike" frameborder="0"
+                    <div class="card pixel-border pop-anim"><iframe loading="lazy" title="Old Tricycle Bike" frameborder="0"
                             allowfullscreen web-share
                             src="https://sketchfab.com/models/b8fbff28fee649d69ea3b53b3f2b27b6/embed"></iframe>
                     </div>
                 </div>
                 <div class="carousel-slide">
-                    <div class="card pixel-border pop-anim"><iframe title="Old Tricycle Bike 2" frameborder="0"
+                    <div class="card pixel-border pop-anim"><iframe loading="lazy" title="Old Tricycle Bike 2" frameborder="0"
                             allowfullscreen web-share
                             src="https://sketchfab.com/models/80196d785b294333a366f7f6d42cee70/embed"></iframe>
                     </div>
                 </div>
                 <div class="carousel-slide">
-                    <div class="card pixel-border pop-anim"><iframe title="Sneaker 3D Model" frameborder="0"
+                    <div class="card pixel-border pop-anim"><iframe loading="lazy" title="Sneaker 3D Model" frameborder="0"
                             allowfullscreen web-share
                             src="https://sketchfab.com/models/62a1e7499a0c48bd994909705bb6eab9/embed"></iframe>
                     </div>
                 </div>
                 <div class="carousel-slide">
-                    <div class="card pixel-border pop-anim"><iframe title="Foldable Smartphone" frameborder="0"
+                    <div class="card pixel-border pop-anim"><iframe loading="lazy" title="Foldable Smartphone" frameborder="0"
                             allowfullscreen web-share
                             src="https://sketchfab.com/models/a44e483c4b2a4d8ab8271dd438363dc2/embed"></iframe>
                     </div>
@@ -711,7 +612,7 @@
             <div class="carousel-wrapper" id="carousel-gamedev">
                 <div class="carousel-slide active">
                     <div class="web-card pop-anim">
-                        <img src="./UI UX/Slideshow/Jurig Arena.gif" alt="Jurig Arena" class="unity-gif">
+                        <video class="preview" src="media/jurig-arena.mp4" poster="media/jurig-arena.jpg" aria-label="Jurig Arena" muted playsinline loop preload="none"></video>
                         <h4 class="web-card-title">Jurig Arena</h4>
                         <p class="web-card-desc" style="margin-top:10px;"></p>
                         <div class="web-card-tools" style="margin-top:12px;">
@@ -725,7 +626,7 @@
                 </div>
                 <div class="carousel-slide">
                     <div class="web-card pop-anim">
-                        <img src="./UI UX/Slideshow/BobTheChicken.gif" alt="Bob The Chicken" class="unity-gif">
+                        <video class="preview" src="media/bobthechicken.mp4" poster="media/bobthechicken.jpg" aria-label="Bob The Chicken" muted playsinline loop preload="none"></video>
                         <h4 class="web-card-title">Bob The Chicken</h4>
                         <p class="web-card-desc" style="margin-top:10px;"></p>
                         <div class="web-card-tools" style="margin-top:12px;">
@@ -739,7 +640,7 @@
                 </div>
                 <div class="carousel-slide">
                     <div class="web-card pop-anim">
-                        <img src="./UI UX/Slideshow/Zion.gif" alt="Zion" class="unity-gif">
+                        <video class="preview" src="media/zion.mp4" poster="media/zion.jpg" aria-label="Zion" muted playsinline loop preload="none"></video>
                         <h4 class="web-card-title">Robot Arena 3D</h4>
                         <p class="web-card-desc" style="margin-top:10px;"></p>
                         <div class="web-card-tools" style="margin-top:12px;">
@@ -753,8 +654,8 @@
                 </div>
                 <div class="carousel-slide">
                     <div class="web-card pop-anim">
-                        <img src="./UI UX/Slideshow/Seitan.gif" alt="Seitan" class="unity-gif">
-                        <h4 class="web-card-title">Dendam </br>
+                        <video class="preview" src="media/seitan.mp4" poster="media/seitan.jpg" aria-label="Seitan" muted playsinline loop preload="none"></video>
+                        <h4 class="web-card-title">Dendam <br>
                             (Justice and law for the murderer)</h4>
                         <p class="web-card-desc" style="margin-top:10px;"></p>
                         <div class="web-card-tools" style="margin-top:12px;">
@@ -775,23 +676,23 @@
             <H3 class="pixel-heading margin-top-lg">Personal Projects / Youtube</H3>
             <div class="carousel-wrapper" id="carousel-youtube">
                 <div class="carousel-slide active">
-                    <div class="card pixel-border pop-anim"><iframe src="https://www.youtube.com/embed/TnmtKQQ4hkM"
+                    <div class="card pixel-border pop-anim"><iframe loading="lazy" src="https://www.youtube.com/embed/TnmtKQQ4hkM"
                             title="YouTube video player" frameborder="0"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                             allowfullscreen></iframe></div>
                 </div>
                 <div class="carousel-slide">
-                    <div class="card pixel-border pop-anim"><iframe src="https://www.youtube.com/embed/0lQP17F4vjw"
+                    <div class="card pixel-border pop-anim"><iframe loading="lazy" src="https://www.youtube.com/embed/0lQP17F4vjw"
                             title="YouTube video player" frameborder="0"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                             allowfullscreen></iframe></div>
                 </div>
                 <div class="carousel-slide">
-                    <div class="card pixel-border pop-anim"><img src="./UI UX/Gif/KucingPorto.gif" alt="Kucing">
+                    <div class="card pixel-border pop-anim"><video class="preview" src="media/kucingporto.mp4" poster="media/kucingporto.jpg" aria-label="Kucing" muted playsinline loop preload="none"></video>
                     </div>
                 </div>
                 <div class="carousel-slide">
-                    <div class="card pixel-border pop-anim"><img src="./UI UX/Gif/RayapPorto.gif" alt="Rayap"></div>
+                    <div class="card pixel-border pop-anim"><video class="preview" src="media/rayapporto.mp4" poster="media/rayapporto.jpg" aria-label="Rayap" muted playsinline loop preload="none"></video></div>
                 </div>
                 <div class="carousel-controls">
                     <button class="pixel-btn secondary" onclick="moveSlide('carousel-youtube', -1)">← PREV</button>
@@ -802,16 +703,16 @@
             <h3 class="pixel-heading margin-top-lg">Augmented Reality</h3>
             <div class="carousel-wrapper" id="carousel-ar">
                 <div class="carousel-slide active">
-                    <div class="card pixel-border pop-anim"><img src="./UI UX/AR Gif/AR1.gif" alt="AR 1"></div>
+                    <div class="card pixel-border pop-anim"><video class="preview" src="media/ar1.mp4" poster="media/ar1.jpg" aria-label="AR 1" muted playsinline loop preload="none"></video></div>
                 </div>
                 <div class="carousel-slide">
-                    <div class="card pixel-border pop-anim"><img src="./UI UX/AR Gif/AR2.gif" alt="AR 2"></div>
+                    <div class="card pixel-border pop-anim"><video class="preview" src="media/ar2.mp4" poster="media/ar2.jpg" aria-label="AR 2" muted playsinline loop preload="none"></video></div>
                 </div>
                 <div class="carousel-slide">
-                    <div class="card pixel-border pop-anim"><img src="./UI UX/AR Gif/AR3.gif" alt="AR 3"></div>
+                    <div class="card pixel-border pop-anim"><video class="preview" src="media/ar3.mp4" poster="media/ar3.jpg" aria-label="AR 3" muted playsinline loop preload="none"></video></div>
                 </div>
                 <div class="carousel-slide">
-                    <div class="card pixel-border pop-anim"><img src="./UI UX/AR Gif/AR4.gif" alt="AR 4"></div>
+                    <div class="card pixel-border pop-anim"><video class="preview" src="media/ar4.mp4" poster="media/ar4.jpg" aria-label="AR 4" muted playsinline loop preload="none"></video></div>
                 </div>
                 <div class="carousel-controls">
                     <button class="pixel-btn secondary" onclick="moveSlide('carousel-ar', -1)">← PREV</button>
@@ -821,11 +722,95 @@
         </div>
     </section>
 
+    <section id="skills" class="game-section">
+        <div class="section-head"><h2 class="section-title">Tech stack</h2></div>
+
+        <div class="inventory-container">
+            <div class="items-panel pixel-frame pop-anim">
+                <h3 class="pixel-heading">EQUIPPED TOOLS</h3>
+                <div class="inventory-grid">
+                    <div class="item-slot pop-anim" title="Unity">
+                        <svg class="item-icon" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+                            fill="currentColor">
+                            <title>Unity</title>
+                            <path
+                                d="m12.9288 4.2939 3.7997 2.1929c.1366.077.1415.2905 0 .3675l-4.515 2.6076a.4192.4192 0 0 1-.4246 0L7.274 6.8543c-.139-.0745-.1415-.293 0-.3675l3.7972-2.193V0L1.3758 5.5977V16.793l3.7177-2.1456v-4.3858c-.0025-.1565.1813-.2682.318-.1838l4.5148 2.6076a.4252.4252 0 0 1 .2136.3676v5.2127c.0025.1565-.1813.2682-.3179.1838l-3.7996-2.1929-3.7178 2.1457L12 24l9.6954-5.5977-3.7178-2.1457-3.7996 2.1929c-.1341.082-.3229-.0248-.3179-.1838V13.053c0-.1565.087-.2956.2136-.3676l4.5149-2.6076c.134-.082.3228.0224.3179.1838v4.3858l3.7177 2.1456V5.5977L12.9288 0Z" />
+                        </svg>
+                    </div>
+                    <div class="item-slot pop-anim" title="C#">
+                        <svg class="item-icon" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+                            fill="currentColor">
+                            <title>C Sharp</title>
+                            <path
+                                d="M1.194 7.543v8.913c0 1.103.588 2.122 1.544 2.674l7.718 4.456a3.086 3.086 0 0 0 3.088 0l7.718-4.456a3.087 3.087 0 0 0 1.544-2.674V7.543a3.084 3.084 0 0 0-1.544-2.673L13.544.414a3.086 3.086 0 0 0-3.088 0L2.738 4.87a3.085 3.085 0 0 0-1.544 2.673Zm5.403 2.914v3.087a.77.77 0 0 0 .772.772.773.773 0 0 0 .772-.772.773.773 0 0 1 1.317-.546.775.775 0 0 1 .226.546 2.314 2.314 0 1 1-4.631 0v-3.087c0-.615.244-1.203.679-1.637a2.312 2.312 0 0 1 3.274 0c.434.434.678 1.023.678 1.637a.769.769 0 0 1-.226.545.767.767 0 0 1-1.091 0 .77.77 0 0 1-.226-.545.77.77 0 0 0-.772-.772.771.771 0 0 0-.772.772Zm12.35 3.087a.77.77 0 0 1-.772.772h-.772v.772a.773.773 0 0 1-1.544 0v-.772h-1.544v.772a.773.773 0 0 1-1.317.546.775.775 0 0 1-.226-.546v-.772H12a.771.771 0 1 1 0-1.544h.772v-1.543H12a.77.77 0 1 1 0-1.544h.772v-.772a.773.773 0 0 1 1.317-.546.775.775 0 0 1 .226.546v.772h1.544v-.772a.773.773 0 0 1 1.544 0v.772h.772a.772.772 0 0 1 0 1.544h-.772v1.543h.772a.776.776 0 0 1 .772.772Zm-3.088-2.315h-1.544v1.543h1.544v-1.543Z" />
+                        </svg>
+                    </div>
+                    <div class="item-slot pop-anim" title="Blender">
+                        <svg class="item-icon" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+                            fill="currentColor">
+                            <title>Blender</title>
+                            <path
+                                d="M12.51 13.214c.046-.8.438-1.506 1.03-2.006a3.424 3.424 0 0 1 2.212-.79c.85 0 1.631.3 2.211.79.592.5.983 1.206 1.028 2.005.045.823-.285 1.586-.865 2.153a3.389 3.389 0 0 1-2.374.938 3.393 3.393 0 0 1-2.376-.938c-.58-.567-.91-1.33-.865-2.152M7.35 14.831c.006.314.106.922.256 1.398a7.372 7.372 0 0 0 1.593 2.757 8.227 8.227 0 0 0 2.787 2.001 8.947 8.947 0 0 0 3.66.76 8.964 8.964 0 0 0 3.657-.772 8.285 8.285 0 0 0 2.785-2.01 7.428 7.428 0 0 0 1.592-2.762 6.964 6.964 0 0 0 .25-3.074 7.123 7.123 0 0 0-1.016-2.779 7.764 7.764 0 0 0-1.852-2.043h.002L13.566 2.55l-.02-.015c-.492-.378-1.319-.376-1.86.002-.547.382-.609 1.015-.123 1.415l-.001.001 3.126 2.543-9.53.01h-.013c-.788.001-1.545.518-1.695 1.172-.154.665.38 1.217 1.2 1.22V8.9l4.83-.01-8.62 6.617-.034.025c-.813.622-1.075 1.658-.563 2.313.52.667 1.625.668 2.447.004L7.414 14s-.069.52-.063.831zm12.09 1.741c-.97.988-2.326 1.548-3.795 1.55-1.47.004-2.827-.552-3.797-1.538a4.51 4.51 0 0 1-1.036-1.622 4.282 4.282 0 0 1 .282-3.519 4.702 4.702 0 0 1 1.153-1.371c.942-.768 2.141-1.183 3.396-1.185 1.256-.002 2.455.41 3.398 1.175.48.391.87.854 1.152 1.367a4.28 4.28 0 0 1 .522 1.706 4.236 4.236 0 0 1-.239 1.811 4.54 4.54 0 0 1-1.035 1.626" />
+                        </svg>
+                    </div>
+                    <div class="item-slot pop-anim" title="Photoshop">
+                        <svg class="item-icon" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+                            fill="currentColor">
+                            <title>Adobe Photoshop</title>
+                            <path
+                                d="M9.85 8.42c-.37-.15-.77-.21-1.18-.2-.26 0-.49 0-.68.01-.2-.01-.34 0-.41.01v3.36c.14.01.27.02.39.02h.53c.39 0 .78-.06 1.15-.18.32-.09.6-.28.82-.53.21-.25.31-.59.31-1.03.01-.31-.07-.62-.23-.89-.17-.26-.41-.46-.7-.57zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.899c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.391 11.65c-.399.56-.959.98-1.609 1.22-.68.25-1.43.34-2.25.34-.24 0-.4 0-.5-.01s-.24-.01-.43-.01v3.209c.01.07-.04.131-.11.141H5.52c-.08 0-.12-.041-.12-.131V6.42c0-.07.03-.11.1-.11.17 0 .33 0 .56-.01.24-.01.49-.01.76-.02s.56-.01.87-.02c.31-.01.61-.01.91-.01.82 0 1.5.1 2.06.31.5.17.96.45 1.34.82.32.32.57.71.73 1.14.149.42.229.85.229 1.3.001.86-.199 1.57-.6 2.13zm7.091 3.89c-.28.4-.671.709-1.12.891-.49.209-1.09.318-1.811.318-.459 0-.91-.039-1.359-.129-.35-.061-.7-.17-1.02-.32-.07-.039-.121-.109-.111-.189v-1.74c0-.029.011-.07.041-.09.029-.02.06-.01.09.01.39.23.8.391 1.24.49.379.1.779.15 1.18.15.38 0 .65-.051.83-.141.16-.07.27-.24.27-.42 0-.141-.08-.27-.24-.4-.16-.129-.489-.279-.979-.471-.51-.18-.979-.42-1.42-.719-.31-.221-.569-.51-.761-.85-.159-.32-.239-.67-.229-1.021 0-.43.12-.84.341-1.21.25-.4.619-.72 1.049-.92.469-.239 1.059-.349 1.769-.349.41 0 .83.03 1.24.09.3.04.59.12.86.23.039.01.08.05.1.09.01.04.02.08.02.12v1.63c0 .04-.02.08-.05.1-.09.02-.14.02-.18 0-.3-.16-.62-.27-.96-.34-.37-.08-.74-.13-1.12-.13-.2-.01-.41.02-.601.07-.129.03-.24.1-.31.2-.05.08-.08.18-.08.27s.04.18.101.26c.09.11.209.2.34.27.229.12.47.23.709.33.541.18 1.061.43 1.541.73.33.209.6.49.789.83.16.318.24.67.23 1.029.011.471-.129.94-.389 1.331z" />
+                        </svg>
+                    </div>
+                    <div class="item-slot pop-anim" title="Illustrator">
+                        <svg class="item-icon" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+                            fill="currentColor">
+                            <title>Adobe Illustrator</title>
+                            <path
+                                d="M10.53 10.73c-.1-.31-.19-.61-.29-.92-.1-.31-.19-.6-.27-.89-.08-.28-.15-.54-.22-.78h-.02c-.09.43-.2.86-.34 1.29-.15.48-.3.98-.46 1.48-.14.51-.29.98-.44 1.4h2.54c-.06-.211-.14-.46-.23-.721-.09-.269-.18-.559-.27-.859zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zM14.7 16.83h-2.091c-.069.01-.139-.04-.159-.11l-.82-2.38H7.91l-.76 2.35c-.02.09-.1.15-.19.141H5.08c-.11 0-.14-.061-.11-.18L8.19 7.38c.03-.1.06-.21.1-.33.04-.21.06-.43.06-.65-.01-.05.03-.1.08-.11h2.59c.08 0 .12.03.13.08l3.65 10.3c.03.109 0 .16-.1.16zm3.4-.15c0 .11-.039.16-.129.16H16.01c-.1 0-.15-.061-.15-.16v-7.7c0-.1.041-.14.131-.14h1.98c.09 0 .129.05.129.14v7.7zm-.209-9.03c-.231.24-.571.37-.911.35-.33.01-.65-.12-.891-.35-.23-.25-.35-.58-.34-.92-.01-.34.12-.66.359-.89.242-.23.562-.35.892-.35.391 0 .689.12.91.35.22.24.34.56.33.89.01.34-.11.67-.349.92z" />
+                        </svg>
+                    </div>
+                    <div class="item-slot pop-anim" title="HTML5">
+                        <svg class="item-icon" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+                            fill="currentColor">
+                            <title>HTML5</title>
+                            <path
+                                d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z" />
+                        </svg>
+                    </div>
+                    <div class="item-slot pop-anim" title="CSS3">
+                        <svg class="item-icon" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+                            fill="currentColor">
+                            <title>CSS3</title>
+                            <path
+                                d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm17.09 4.413L5.41 4.41l.213 2.622 10.125.002-.255 2.716h-6.64l.24 2.573h6.182l-.366 3.523-2.91.804-2.956-.81-.188-2.11h-2.61l.29 3.855L12 19.288l5.373-1.53L18.59 4.414z" />
+                        </svg>
+                    </div>
+                    <div class="item-slot pop-anim" title="JavaScript">
+                        <svg class="item-icon" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+                            fill="currentColor">
+                            <title>JavaScript</title>
+                            <path
+                                d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z" />
+                        </svg>
+                    </div>
+                    <div class="item-slot pop-anim" title="Firebase">
+                        <svg class="item-icon" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+                            fill="currentColor">
+                            <title>Firebase</title>
+                            <path
+                                d="M3.89 15.672L6.255.461A.542.542 0 017.27.288l2.543 4.771zm16.794 3.692l-2.25-14a.54.54 0 00-.919-.295L3.316 19.365l7.856 4.427a1.621 1.621 0 001.588 0zM14.3 7.147l-1.82-3.482a.542.542 0 00-.96 0L3.53 17.984z" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- CONTACT -->
     <section id="contact" class="game-section">
         <div class="game-over-screen">
-            <h2 class="section-title" data-scramble>Let's build something interactive</h2>
-            <p class="contact-lead">Need an ally for your next project? Send a message below.</p>
+            <h2 class="section-title" data-scramble>Let’s build something interactive.</h2>
+            <p class="contact-lead">I’m M. Gilbran Eka Pawitra (Agil), based in Tasikmalaya, Indonesia. Tell me what you want to build.</p>
             <div class="contact-box pixel-frame pop-anim">
                 <div>
                     <p class="mono-label"><b>[ CHANNEL ]</b> — EMAIL</p>
@@ -834,18 +819,36 @@
                 <div class="button-container">
                     <a href="mailto:mgilbraneka@gmail.com" class="pixel-btn primary sprite-hover"><span
                             class="btn-text">SEND EMAIL →</span></a>
-                    <a href="#hero" class="pixel-btn secondary sprite-hover"><span class="btn-text">BACK TO TOP
-                            ↑</span></a>
+                    <a href="https://www.upwork.com/freelancers/~01fce1acd76382204f" class="pixel-btn secondary">Hire on Upwork <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
                 </div>
             </div>
         </div>
     </section>
 
+    </main>
     <footer class="footer">
         <p>© 2020–2026 M GILBRAN EP</p>
-        <p>SHEET 04 / 04 — DRAWN IN HTML, CSS &amp; JS</p>
+        <a href="#hero">BACK TO TOP ↑</a>
     </footer>
 
+    <dialog id="terminal" aria-label="Command terminal">
+        <div class="terminal-top"><span>GILBRAN.DEV &nbsp; / &nbsp; TERMINAL</span><button type="button" aria-label="Close terminal">Esc</button></div>
+        <form><label for="command">&gt;_</label><input id="command" placeholder="Type a command" autocomplete="off" spellcheck="false" autocapitalize="off"></form>
+        <output aria-live="polite"></output>
+        <div class="commands"></div>
+    </dialog>
+
+    <template id="reaction">
+        <div class="reaction">
+            <div class="sim-score"><span class="best"></span></div>
+            <button class="reaction-pad" type="button">
+                <span class="lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                <strong aria-live="polite">Start test</strong>
+                <span class="cue">Tap when the lights go out</span>
+            </button>
+            <p>Tap the pad or press Space. A false start resets the lights.</p>
+        </div>
+    </template>
     <!-- PROJECT DETAIL (filled from the clicked .gallery-item) -->
     <div class="project-modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title"
         hidden>
@@ -854,6 +857,10 @@
             <button type="button" class="pixel-btn secondary project-close-btn" data-project-close
                 aria-label="Close">×</button>
             <div class="project-modal-media">
+                <div class="project-modes" role="group" aria-label="Project view" hidden>
+                    <button type="button" data-view="blueprint">Blueprint</button>
+                    <button type="button" data-view="reality">Reality</button>
+                </div>
                 <div class="project-media-main"></div>
                 <div class="project-media-thumbs"></div>
             </div>
@@ -862,6 +869,18 @@
                 <p class="web-card-desc project-modal-desc"></p>
                 <div class="web-card-tools project-modal-tools"></div>
             </div>
+        </div>
+    </div>
+
+    <!-- REACTION TEST (modal, filled from the template above) -->
+    <div class="app-modal" id="reaction-modal" role="dialog" aria-modal="true" aria-labelledby="reaction-modal-title" hidden>
+        <div class="cv-modal-backdrop" data-close-modal></div>
+        <div class="app-modal-box pixel-frame">
+            <div class="cv-modal-header">
+                <h3 class="pixel-heading" id="reaction-modal-title">REACTION TEST</h3>
+                <button type="button" class="pixel-btn secondary" data-close-modal aria-label="Close">×</button>
+            </div>
+            <div class="app-modal-body"></div>
         </div>
     </div>
 
@@ -978,9 +997,9 @@
         </div>
     </div>
 
-    <!-- Vanilla Motion script directly from Framer CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
-    <script src="HomePageAnimation.Js?v=3.4.1"></script>
+    <script src="HomePageAnimation.Js?v=6"></script>
+    <script src="lab.js?v=6"></script>
+    <script defer src="vendor/three-187.min.js"></script>
+    <script defer src="cabinet.js?v=6"></script>
 </body>
-
 </html>

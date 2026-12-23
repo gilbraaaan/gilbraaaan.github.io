@@ -91,8 +91,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
     } else {
-        console.warn("Motion library not loaded, animations fallbacked to CSS.");
-
         // CSS Fallback: Use IntersectionObserver + CSS transitions
         // Set initial hidden state for pop-anim elements
         document.querySelectorAll('.pop-anim').forEach(el => {
@@ -207,8 +205,19 @@ function initBlueprint(withPointer, reduceMotion) {
     const POINT_LIFE = 1400;   // ms a click marker stays visible
     const MEASURE = '.gallery-item, .web-card, .card, .item-slot, .title-block, .contact-box, .launcher, .pixel-btn';
 
-    const ACCENT = '111, 211, 255';
-    const MARK = '255, 138, 61';
+    // Drawing colours come from the active theme (see Homepage.css), as "r, g, b"
+    let ACCENT, MARK, PAPER;
+    function readTheme() {
+        const css = getComputedStyle(document.documentElement);
+        const rgb = name => {
+            const hex = css.getPropertyValue(name).trim().slice(1);
+            return [0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16)).join(', ');
+        };
+        ACCENT = rgb('--accent');
+        MARK = rgb('--mark');
+        PAPER = rgb('--bp-bg');
+    }
+    readTheme();
     const FONT = '10px "IBM Plex Mono", Consolas, ui-monospace, monospace';
 
     const hudX = document.getElementById('hud-x');
@@ -280,14 +289,14 @@ function initBlueprint(withPointer, reduceMotion) {
         ctx.font = FONT;
         const tw = ctx.measureText(text).width;
         const bx = align === 'center' ? x - tw / 2 - 4 : x;
-        ctx.fillStyle = 'rgba(8, 20, 40, 0.92)';
+        ctx.fillStyle = `rgba(${PAPER}, 0.92)`;
         ctx.fillRect(bx, y - 8, tw + 8, 15);
         ctx.fillStyle = `rgb(${color})`;
         ctx.fillText(text, bx + 4, y + 3);
     }
 
     function drawRulers(top) {
-        fctx.fillStyle = 'rgba(8, 20, 40, 0.78)';
+        fctx.fillStyle = `rgba(${PAPER}, 0.78)`;
         fctx.fillRect(0, top, w, RULER);
         fctx.fillRect(0, top, RULER, h - top);
         fctx.strokeStyle = `rgba(${ACCENT}, 0.35)`;
@@ -420,14 +429,14 @@ function initBlueprint(withPointer, reduceMotion) {
         mouse = { x: e.clientX, y: e.clientY };
         const t = e.target.closest ? e.target.closest(MEASURE) : null;
         // Skip elements inside open popups
-        target = t && !t.closest('.project-modal, .cv-modal, .app-modal') ? t : null;
+        target = t && !t.closest('.project-modal, .cv-modal, .app-modal, dialog') ? t : null;
         if (hudX) hudX.textContent = String(e.clientX).padStart(4, '0');
         if (hudY) hudY.textContent = String(Math.round(e.clientY + window.scrollY)).padStart(4, '0');
         request();
     });
 
     document.addEventListener('mousedown', (e) => {
-        if (e.target.closest('.project-modal, .cv-modal, .app-modal')) return;
+        if (e.target.closest('.project-modal, .cv-modal, .app-modal, dialog')) return;
         points.push({ x: e.clientX, y: e.clientY, sy: window.scrollY, t: performance.now(), n: ++pointCount });
         request();
     });
@@ -440,6 +449,7 @@ function initBlueprint(withPointer, reduceMotion) {
 
     window.addEventListener('scroll', request, { passive: true });
     window.addEventListener('resize', resize);
+    document.addEventListener('theme:change', () => { readTheme(); request(); });
     resize();
 
     if (reduceMotion) return;
@@ -1743,6 +1753,9 @@ function initProjectGalleries() {
         modal.hidden = false;
         document.body.classList.add('cv-open');
         modal.querySelector('.project-close-btn').focus();
+        modal.dispatchEvent(new CustomEvent('project:open', {
+            detail: { item, showReality: () => { if (media[0]) showMedia(media[0]); } }
+        }));
     }
 
     function closeProject() {
@@ -1750,7 +1763,7 @@ function initProjectGalleries() {
         mediaMain.innerHTML = '';   // stops any playing video
         mediaThumbs.innerHTML = '';
         document.body.classList.remove('cv-open');
-        if (lastTrigger) lastTrigger.focus();
+        if (lastTrigger) lastTrigger.focus({ preventScroll: true });
     }
 
     modal.querySelectorAll('[data-project-close]').forEach(el => el.addEventListener('click', closeProject));
