@@ -8,7 +8,7 @@
     <title>M. Gilbran EP — Creative Technologist</title>
     <meta name="description" content="Explore Gilbran’s interactive installations, arcade games and Web AR projects. Try browser demos and see the hardware behind them.">
     <link rel="preload" href="vendor/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="Homepage.css?v=6">
+    <link rel="stylesheet" href="Homepage.css?v=8">
     <script>
         try {
             const theme = localStorage.getItem('gilbran-theme');
@@ -21,14 +21,12 @@
     <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
         <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
         <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-        <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></symbol>
-        <symbol id="layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
     </svg>
     <header class="hud-bar">
         <div class="hud-inner">
             <a href="#hero" class="hud-brand" aria-label="Gilbran home">
                 <svg viewBox="0 0 36 38" fill="currentColor" aria-hidden="true"><path d="M18 0 34 9l-6 3.5L18 7 7 13v12l11 6 10-5.5v-5L18 26l-6-3.5v-7l6-3.5 6 3.5-6 3.4v.3l16-9v19L18 38 1 28V10Z"/></svg>
-                Gilbran<span>.dev</span>
+                Gilbran
             </a>
             <nav class="hud-nav" aria-label="Main navigation" id="navigation">
                 <a href="#projects">Work</a>
@@ -71,32 +69,21 @@
                 </div>
                 <div class="profile-links">
                     <a href="https://sketchfab.com/onelanceman/models" target="_blank" rel="noopener">Sketchfab <svg class="icon"><use href="#external"/></svg></a>
-                    <a href="https://linktr.ee/PlaykaraSTD" target="_blank" rel="noopener">Published games <svg class="icon"><use href="#external"/></svg></a>
+                    <a href="https://linktr.ee/agilgamesdev" target="_blank" rel="noopener">Published games <svg class="icon"><use href="#external"/></svg></a>
                 </div>
             </div>
             <figure class="viewer">
                 <div class="drawing">
-                    <div class="orbit" aria-hidden="true"></div>
-                    <img class="cabinet-poster" src="media/cabinet.png" alt="Technical drawing of a retro racing arcade cabinet">
-                    <canvas id="cabinet" tabindex="0" aria-label="3D arcade cabinet. Drag or press the arrow keys to rotate. Press Home to reset." hidden></canvas>
-                    <svg class="leaders" viewBox="0 0 560 460" aria-hidden="true">
-                        <path d="M210 144 149 93H36M170 239 122 287H22M362 300 423 352H536"/>
-                        <circle cx="210" cy="144" r="3"/><circle cx="170" cy="239" r="3"/><circle cx="362" cy="300" r="3"/>
-                    </svg>
-                </div>
-                <div class="parts" role="group" aria-label="Cabinet parts">
-                    <button type="button" data-part="display" aria-pressed="false" data-info="What players see: kiosk screens, arcade monitors and large LED walls.">01 / Display</button>
-                    <button type="button" data-part="input" aria-pressed="false" data-info="How players take control: arcade buttons, touchscreens, step pads, Kinect or a webcam.">02 / Input</button>
-                    <button type="button" data-part="chassis" aria-pressed="false" data-info="The body that houses it all: the arcade cabinet or kiosk that holds the screen and controls.">03 / Chassis</button>
+                    <div class="hologram-poster" role="img" aria-label="Hologram of a cartoon rabbit above a round projector"></div>
+                    <canvas id="hologram" tabindex="0" aria-label="3D hologram of a cartoon rabbit. Drag the rabbit to throw it around. Drag beside it or press the arrow keys to rotate. Tap or press Enter to scatter it into particles. Press Home to reset." hidden></canvas>
                 </div>
                 <figcaption>
                 <div class="view-controls" hidden>
-                    <span class="drag-hint"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9C-3 12 2 18 12 18s15-6 6-9M8 14l4 4-4 4M12 3v7"/></svg>Drag to rotate</span>
-                    <button type="button" id="explode" aria-pressed="false"><svg class="icon"><use href="#layers"/></svg>Explode</button>
-                    <button type="button" id="solid" aria-pressed="false"><svg class="icon"><use href="#cube"/></svg>Solid</button>
+                    <span class="drag-hint"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9C-3 12 2 18 12 18s15-6 6-9M8 14l4 4-4 4M12 3v7"/></svg>Throw the rabbit or drag to rotate</span>
+                    <button type="button" id="hologram-pause" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>Pause</button>
                     <button type="button" id="reset-view" title="Reset view" aria-label="Reset view"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 7"/></svg></button>
                 </div>
-                <p class="part-info" id="part-info" role="status">Select a label to see what each part does.</p>
+                <p class="hologram-credit">Original character, modeled and animated by me. <a href="https://skfb.ly/px6VC" target="_blank" rel="noopener">View on Sketchfab<svg class="icon"><use href="#external"/></svg></a></p>
                 </figcaption>
             </figure>
         </div>
@@ -832,7 +819,7 @@
     </footer>
 
     <dialog id="terminal" aria-label="Command terminal">
-        <div class="terminal-top"><span>GILBRAN.DEV &nbsp; / &nbsp; TERMINAL</span><button type="button" aria-label="Close terminal">Esc</button></div>
+        <div class="terminal-top"><span>GILBRAN &nbsp; / &nbsp; TERMINAL</span><button type="button" aria-label="Close terminal">Esc</button></div>
         <form><label for="command">&gt;_</label><input id="command" placeholder="Type a command" autocomplete="off" spellcheck="false" autocapitalize="off"></form>
         <output aria-live="polite"></output>
         <div class="commands"></div>
@@ -997,9 +984,8 @@
         </div>
     </div>
 
-    <script src="HomePageAnimation.Js?v=6"></script>
-    <script src="lab.js?v=6"></script>
-    <script defer src="vendor/three-187.min.js"></script>
-    <script defer src="cabinet.js?v=6"></script>
+    <script src="HomePageAnimation.Js?v=8"></script>
+    <script src="lab.js?v=7"></script>
+    <script defer src="hologram.js?v=8"></script>
 </body>
 </html>

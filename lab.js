@@ -1,5 +1,5 @@
-// Page controls (theme, menu, terminal, cabinet labels), the reaction test and
-// the project blueprints. The 3D cabinet itself lives in cabinet.js.
+// Page controls (theme, menu, terminal), the reaction test and the project
+// blueprints. The hero hologram lives in hologram.js.
 (() => {
     const $ = (selector, root = document) => root.querySelector(selector);
     const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -83,23 +83,6 @@
     } else {
         $$('.carousel-slide video.preview').forEach(video => { video.controls = true; });
     }
-
-    // ===== CABINET LABELS =====
-    const partButtons = $$('.parts button');
-    const partInfo = $('#part-info');
-    const partHint = partInfo.textContent;
-
-    function selectPart(name) {
-        const active = partButtons.find(b => b.dataset.part === name);
-        partButtons.forEach(b => b.setAttribute('aria-pressed', String(b === active)));
-        partInfo.textContent = active ? active.dataset.info : partHint;
-        partInfo.classList.toggle('active', !!active);
-        document.dispatchEvent(new CustomEvent('cabinet:highlight', { detail: active ? name : null }));
-    }
-    partButtons.forEach(b => b.addEventListener('click', () => {
-        selectPart(b.getAttribute('aria-pressed') === 'true' ? null : b.dataset.part);
-    }));
-    document.addEventListener('cabinet:reset', () => selectPart(null));
 
     // ===== TERMINAL =====
     const terminal = $('#terminal');

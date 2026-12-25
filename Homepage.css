@@ -196,7 +196,7 @@ button { background: none; border: 0; cursor: pointer; }
     letter-spacing: -0.05em;
     font-weight: 700;
 }
-.hud-brand span, .hud-brand svg { color: var(--accent); }
+.hud-brand svg { color: var(--accent); }
 .hud-brand svg { width: 31px; margin-right: 12px; }
 .hud-nav, .hud-tools, .terminal-trigger {
     display: flex;
@@ -438,7 +438,7 @@ button { background: none; border: 0; cursor: pointer; }
     position: relative;
 }
 
-/* ===== HERO / ARCADE DRAWING ===== */
+/* ===== HERO / HOLOGRAM ===== */
 .hero {
     padding: clamp(32px, 4vw, 66px) 0 clamp(48px, 5.3vw, 90px);
 }
@@ -518,64 +518,27 @@ button { background: none; border: 0; cursor: pointer; }
     aspect-ratio: 560 / 460;
     background: radial-gradient(ellipse at center, var(--accent-soft), transparent 70%);
 }
-#cabinet, .cabinet-poster, .leaders {
+#hologram, .hologram-poster {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
 }
-#cabinet { touch-action: pan-y; cursor: grab; }
-#cabinet:active { cursor: grabbing; }
-#cabinet:not([hidden]) ~ .leaders { transition: opacity .22s; }
-.drawing.adjusted .leaders { opacity: 0; }
-.leaders { pointer-events: none; }
-.leaders path { stroke: var(--accent); stroke-width: 1; opacity: .64; fill: none; }
-.leaders circle { fill: var(--mark); stroke: var(--bp-bg); stroke-width: 1.5; }
-.parts {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    aspect-ratio: 560 / 460;
-    pointer-events: none;
-}
-.parts button {
-    position: absolute;
-    pointer-events: auto;
-    min-height: 30px;
-    padding: 0 2px;
-    white-space: nowrap;
-    color: var(--ink-dim);
-    text-transform: uppercase;
-    font: .76rem var(--font-mono);
-    letter-spacing: .1em;
-    transition: color .2s;
-}
-.parts button:hover { color: var(--accent); }
-.parts button[aria-pressed="true"] { color: var(--mark); }
-.parts [data-part="display"] { left: 6.4%; bottom: 79.8%; }
-.parts [data-part="input"] { left: 3.9%; bottom: 37.6%; }
-.parts [data-part="chassis"] { right: 4.3%; bottom: 23.5%; }
-.part-info {
-    max-width: 30em;
-    min-height: 3.2em;
-    margin: 14px auto 0;
+#hologram { touch-action: pan-y; cursor: ew-resize; }
+#hologram.over { cursor: grab; }
+#hologram.holding { cursor: grabbing; }
+.hologram-poster { background: url('media/rabbit-blueprint.webp') center / contain no-repeat; }
+[data-theme="paper"] .hologram-poster { background-image: url('media/rabbit-paper.webp'); }
+[data-theme="dark"] .hologram-poster { background-image: url('media/rabbit-dark.webp'); }
+.hologram-credit {
+    margin-top: 14px;
     text-align: center;
-    font-size: .92rem;
+    font-size: .88rem;
     color: var(--ink-faint);
 }
-.part-info.active { color: var(--ink); }
-.orbit {
-    position: absolute;
-    bottom: 1%;
-    left: 15%;
-    width: 70%;
-    height: 22%;
-    border: 1px dashed var(--bp-border-strong);
-    border-radius: 50%;
-    background: radial-gradient(ellipse, var(--accent-soft), transparent 67%);
-}
-.orbit::after { content: ''; position: absolute; inset: 9%; border-radius: 50%; border: 1px solid var(--bp-border); }
+.hologram-credit a { color: var(--ink-dim); white-space: nowrap; }
+.hologram-credit a:hover { color: var(--accent); }
+.hologram-credit .icon { width: .9em; height: .9em; margin-left: .35em; vertical-align: -.1em; }
 .view-controls {
     justify-content: center;
     gap: 6px;
@@ -589,6 +552,8 @@ button { background: none; border: 0; cursor: pointer; }
     border-radius: 4px;
     min-height: 36px;
 }
+/* Keep the row's space while the hologram loads, so nothing below jumps */
+.view-controls[hidden] { display: flex !important; visibility: hidden; }
 .view-controls .icon { width: 16px; height: 16px; }
 .drag-hint { margin-right: 12px; color: var(--ink-faint); }
 #projects { padding-top: 12px; }
@@ -1971,10 +1936,6 @@ body.cv-open {
 }
 
 /* ===== RESPONSIVE ===== */
-@media (max-width: 1240px) {
-    .parts button { font-size: .66rem; letter-spacing: .03em; }
-}
-
 @media (max-width: 960px) {
     :root { --hud-h: 64px; }
 
@@ -2010,26 +1971,6 @@ body.cv-open {
     .hero-name { font-size: clamp(2.5rem, 14vw, 3.6rem); }
     .hero-main { padding-top: 0; }
 
-    /* Too narrow for callouts around the cabinet: show the labels as a row */
-    .leaders { display: none; }
-    .parts {
-        position: static;
-        aspect-ratio: auto;
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 6px;
-        margin-top: 6px;
-    }
-    .parts button {
-        position: static;
-        min-height: 40px;
-        border: 1px solid var(--bp-border);
-        border-radius: 4px;
-        background: var(--bp-panel);
-        font-size: .68rem;
-        letter-spacing: .02em;
-    }
-    .parts button[aria-pressed="true"] { border-color: var(--mark); }
     .drag-hint { width: 100%; justify-content: center; margin: 0 0 4px; }
     .view-controls button { min-height: 40px; }
 

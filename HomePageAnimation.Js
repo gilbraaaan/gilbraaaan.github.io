@@ -436,7 +436,7 @@ function initBlueprint(withPointer, reduceMotion) {
     });
 
     document.addEventListener('mousedown', (e) => {
-        if (e.target.closest('.project-modal, .cv-modal, .app-modal, dialog')) return;
+        if (e.target.closest('.project-modal, .cv-modal, .app-modal, dialog, #hologram')) return;
         points.push({ x: e.clientX, y: e.clientY, sy: window.scrollY, t: performance.now(), n: ++pointCount });
         request();
     });
