@@ -1,0 +1,14 @@
+Copyright (c) 2020-2026 M. Gilbran Eka Pawitra (Agil Games). All rights reserved.
+
+The images, videos, 3D models, animations, characters, game footage, text and
+source code in this repository are published for viewing on
+https://gilbraaaan.github.io/ only.
+
+You may not copy, download, redistribute, modify, sell, train models on, or use
+them in another project without written permission.
+
+Permission requests: mgilbraneka@gmail.com
+
+Exceptions: the files in vendor/ belong to their own authors and keep their own
+licenses (see the license files in that folder). Product names and logos belong
+to their owners.

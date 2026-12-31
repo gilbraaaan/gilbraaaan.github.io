@@ -1,0 +1,10 @@
+# Original artwork and footage: kept on this computer, never published.
+# The site only uses the small watermarked copies in media/.
+/UI UX/
+/Real-World Deployments/
+/models/**/*.fbx
+/models/**/*.blend
+/models/**/*.png
+*.psd
+*.ai
+*.spp

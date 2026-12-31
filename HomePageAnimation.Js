@@ -8,162 +8,62 @@ document.addEventListener('DOMContentLoaded', () => {
     initChess();
     initPoseLab();
     initAppModals();
-    initCvViewer();
     initProjectGalleries();
 
-    // 1. Smooth Scrolling for navbar links
-    document.querySelectorAll('.pixel-link').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            const targetId = this.getAttribute('href');
-            if (targetId && targetId.startsWith('#')) {
-                e.preventDefault();
-                const targetEl = document.querySelector(targetId);
-                if (targetEl) {
-                    targetEl.scrollIntoView({
-                        behavior: 'smooth'
-                    });
-                }
-            }
-        });
+    // Cards rise into place the first time they are seen
+    document.querySelectorAll('.pop-anim').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'opacity 0.5s ease-out, transform 0.5s ease-out';
     });
 
-    // 2. Typing Effect for Dialog Box
-    const dialogText = document.getElementById('dialog-typing');
-    if (dialogText) {
-        const originalText = dialogText.innerHTML;
-        dialogText.innerHTML = '';
-        let i = 0;
-
-        // Trigger typing when section is in view
-        const observer = new IntersectionObserver((entries) => {
-            if (entries[0].isIntersecting) {
-                typeWriter();
-                observer.disconnect();
-            }
-        }, { threshold: 0.5 });
-
-        // Observe the dialog box parent
-        const dialogParent = document.querySelector('.dialog-box');
-        if (dialogParent) observer.observe(dialogParent);
-
-        function typeWriter() {
-            if (i < originalText.length) {
-                dialogText.innerHTML += originalText.charAt(i);
-                i++;
-                setTimeout(typeWriter, 30); // Speed of typing
-            }
-        }
-    }
-
-    // 3. Advanced Animations using Motion (Framer Motion API for Vanilla JS)
-    if (typeof Motion !== 'undefined') {
-        const { animate, inView, stagger } = Motion;
-
-        // Section Entry animations (Pop Up)
-        inView('.pop-anim', (info) => {
-            animate(info.target,
-                { opacity: [0, 1], y: [30, 0] },
-                { duration: 0.5, easing: "ease-out" }
-            );
-        });
-
-        // Health Bar Loading Effect
-        inView('.health-bar', (info) => {
-            const el = info.target;
-            const targetWidth = el.style.width;
-            el.style.width = '0%';
-            animate(el,
-                { width: targetWidth },
-                { duration: 1.2, delay: 0.3, easing: "ease-out" }
-            );
-        });
-
-        // Staggered Inventory Items Entry
-        inView('.inventory-grid', (info) => {
-            const items = info.target.querySelectorAll('.item-slot');
-            if (items.length > 0) {
-                animate(
-                    items,
-                    { opacity: [0, 1], scale: [0.5, 1] },
-                    { delay: stagger(0.1), duration: 0.4 }
-                );
+    const popObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+                popObserver.unobserve(entry.target);
             }
         });
+    }, { threshold: 0.1 });
 
-    } else {
-        // CSS Fallback: Use IntersectionObserver + CSS transitions
-        // Set initial hidden state for pop-anim elements
-        document.querySelectorAll('.pop-anim').forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(30px)';
-            el.style.transition = 'opacity 0.5s ease-out, transform 0.5s ease-out';
-        });
+    document.querySelectorAll('.pop-anim').forEach(el => popObserver.observe(el));
 
-        const popObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                    popObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.1 });
-
-        document.querySelectorAll('.pop-anim').forEach(el => popObserver.observe(el));
-
-        // CSS Fallback: Health bar animation
-        const barObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const el = entry.target;
-                    const targetWidth = el.style.width;
-                    el.style.width = '0%';
-                    el.style.transition = 'width 1.2s ease-out 0.3s';
+    // Tech stack tiles appear one after another
+    const gridObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const items = entry.target.querySelectorAll('.item-slot');
+                items.forEach((item, idx) => {
+                    item.style.opacity = '0';
+                    item.style.transform = 'scale(0.5)';
+                    item.style.transition = `opacity 0.4s ease-out ${idx * 0.1}s, transform 0.4s ease-out ${idx * 0.1}s`;
                     requestAnimationFrame(() => {
-                        el.style.width = targetWidth;
+                        item.style.opacity = '1';
+                        item.style.transform = 'scale(1)';
                     });
-                    barObserver.unobserve(el);
-                }
-            });
-        }, { threshold: 0.3 });
+                });
+                gridObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.3 });
 
-        document.querySelectorAll('.health-bar').forEach(el => barObserver.observe(el));
-
-        // CSS Fallback: Staggered inventory items
-        const gridObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const items = entry.target.querySelectorAll('.item-slot');
-                    items.forEach((item, idx) => {
-                        item.style.opacity = '0';
-                        item.style.transform = 'scale(0.5)';
-                        item.style.transition = `opacity 0.4s ease-out ${idx * 0.1}s, transform 0.4s ease-out ${idx * 0.1}s`;
-                        requestAnimationFrame(() => {
-                            item.style.opacity = '1';
-                            item.style.transform = 'scale(1)';
-                        });
-                    });
-                    gridObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.3 });
-
-        document.querySelectorAll('.inventory-grid').forEach(el => gridObserver.observe(el));
-    }
+    document.querySelectorAll('.inventory-grid').forEach(el => gridObserver.observe(el));
 });
 
-// Image Protection
-document.addEventListener('contextmenu', function (e) {
-    if (e.target.matches('img')) {
-        e.preventDefault();
-    }
-});
+// Media protection: no "Save as..." menu and no dragging files out of the page.
+// This only stops casual copying; originals are kept out of the public repo.
+for (const type of ['contextmenu', 'dragstart']) {
+    document.addEventListener(type, e => {
+        if (e.target.closest?.('img, video, canvas, .gallery-item, .project-modal-media')) e.preventDefault();
+    });
+}
+document.querySelectorAll('video').forEach(guardVideo);
 
-document.addEventListener('dragstart', function (e) {
-    if (e.target.matches('img')) {
-        e.preventDefault();
-    }
-});
+function guardVideo(video) {
+    video.setAttribute('controlslist', 'nodownload noremoteplayback');
+    video.disablePictureInPicture = true;
+}
 
 // Carousel Logic
 window.moveSlide = function (carouselId, step) {
@@ -196,7 +96,7 @@ window.moveSlide = function (carouselId, step) {
 //  - crosshair guides + highlighted grid cell behind the content (#bp-bg)
 //  - rulers, cursor coordinates, live W × H dimension lines on hovered
 //    elements and click "survey points" above the content (#bp-fx)
-//  - HUD readouts (X / Y, local time, scroll progress)
+//  - scroll progress line under the header
 //  - magnetic buttons, 3D tilt on gallery cards, scramble-decode headings
 function initBlueprint(withPointer, reduceMotion) {
     const GRID = 24;           // must match the minor grid in Homepage.css
@@ -220,22 +120,10 @@ function initBlueprint(withPointer, reduceMotion) {
     readTheme();
     const FONT = '10px "IBM Plex Mono", Consolas, ui-monospace, monospace';
 
-    const hudX = document.getElementById('hud-x');
-    const hudY = document.getElementById('hud-y');
-    const hudTime = document.getElementById('hud-time');
     const hudProgress = document.getElementById('hud-progress');
     const hud = document.querySelector('.hud-bar');
 
-    // --- HUD: local time (Tasikmalaya / WIB) and scroll progress ---
-    function updateTime() {
-        if (!hudTime) return;
-        hudTime.textContent = new Date().toLocaleTimeString('en-GB', {
-            hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta'
-        });
-    }
-    updateTime();
-    setInterval(updateTime, 30000);
-
+    // --- HUD: scroll progress ---
     function updateProgress() {
         if (!hudProgress) return;
         const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -429,14 +317,12 @@ function initBlueprint(withPointer, reduceMotion) {
         mouse = { x: e.clientX, y: e.clientY };
         const t = e.target.closest ? e.target.closest(MEASURE) : null;
         // Skip elements inside open popups
-        target = t && !t.closest('.project-modal, .cv-modal, .app-modal, dialog') ? t : null;
-        if (hudX) hudX.textContent = String(e.clientX).padStart(4, '0');
-        if (hudY) hudY.textContent = String(Math.round(e.clientY + window.scrollY)).padStart(4, '0');
+        target = t && !t.closest('.project-modal, .app-modal, dialog') ? t : null;
         request();
     });
 
     document.addEventListener('mousedown', (e) => {
-        if (e.target.closest('.project-modal, .cv-modal, .app-modal, dialog, #hologram')) return;
+        if (e.target.closest('.project-modal, .app-modal, dialog, #hologram')) return;
         points.push({ x: e.clientX, y: e.clientY, sy: window.scrollY, t: performance.now(), n: ++pointCount });
         request();
     });
@@ -1568,83 +1454,6 @@ function initAppModals() {
     });
 }
 
-// ===== CV VIEWER =====
-// Shows the CV in a popup, rendered page by page onto canvases with PDF.js,
-// so there is no browser PDF toolbar (download / print buttons).
-function initCvViewer() {
-    const CV_URL = './CV/' + encodeURIComponent('CV_M Gilbran Eka Pawitra-_1 Page.pdf');
-    const PDFJS_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
-    const WORKER_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-
-    const openBtn = document.getElementById('cv-open');
-    const modal = document.getElementById('cv-modal');
-    const pages = document.getElementById('cv-pages');
-    if (!openBtn || !modal || !pages) return;
-
-    let rendered = false;
-
-    function loadPdfJs() {
-        if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
-        return new Promise((resolve, reject) => {
-            const s = document.createElement('script');
-            s.src = PDFJS_URL;
-            s.onload = () => {
-                window.pdfjsLib.GlobalWorkerOptions.workerSrc = WORKER_URL;
-                resolve(window.pdfjsLib);
-            };
-            s.onerror = reject;
-            document.head.appendChild(s);
-        });
-    }
-
-    async function renderCv() {
-        try {
-            const pdfjsLib = await loadPdfJs();
-            const pdf = await pdfjsLib.getDocument(CV_URL).promise;
-            pages.innerHTML = '';
-            // Render sharp enough for the modal width on high-DPI screens
-            const targetWidth = Math.min(pages.clientWidth || 800, 860) * (window.devicePixelRatio || 1);
-
-            for (let n = 1; n <= pdf.numPages; n++) {
-                const page = await pdf.getPage(n);
-                const base = page.getViewport({ scale: 1 });
-                const viewport = page.getViewport({ scale: targetWidth / base.width });
-                const canvas = document.createElement('canvas');
-                canvas.width = viewport.width;
-                canvas.height = viewport.height;
-                canvas.setAttribute('aria-label', 'CV page ' + n);
-                pages.appendChild(canvas);
-                await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
-            }
-            rendered = true;
-        } catch (err) {
-            console.error('CV viewer:', err);
-            pages.innerHTML = '<p class="cv-loading">FAILED TO LOAD CV. PLEASE TRY AGAIN.</p>';
-        }
-    }
-
-    function open() {
-        modal.hidden = false;
-        document.body.classList.add('cv-open');
-        if (!rendered) renderCv();
-    }
-
-    function close() {
-        modal.hidden = true;
-        document.body.classList.remove('cv-open');
-        openBtn.focus();
-    }
-
-    openBtn.addEventListener('click', open);
-    modal.querySelectorAll('[data-cv-close]').forEach(el => el.addEventListener('click', close));
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !modal.hidden) close();
-    });
-
-    // View only: block the right-click "Save image as..." menu on the pages
-    pages.addEventListener('contextmenu', (e) => e.preventDefault());
-}
-
 // ===== PROJECT GALLERIES =====
 // Shows .gallery-item cards a page at a time (data-per-page, default 4) with
 // PREV / NEXT, and opens a detail popup for the clicked project.
@@ -1702,6 +1511,7 @@ function initProjectGalleries() {
         el.removeAttribute('loading');
         if (el.tagName === 'VIDEO') {
             el.src = el.src.split('#')[0];
+            guardVideo(el);
             el.controls = true;
             el.playsInline = true;
             el.autoplay = true;

@@ -81,7 +81,7 @@
         }, { threshold: .35 });
         $$('video.preview').forEach(video => previews.observe(video));
     } else {
-        $$('.carousel-slide video.preview').forEach(video => { video.controls = true; });
+        $$('.game-media video, .ar-steps video, .clips video').forEach(video => { video.controls = true; });
     }
 
     // ===== TERMINAL =====
@@ -100,7 +100,9 @@
     };
     const COMMANDS = {
         work: ['Featured work', goTo('#projects')],
-        archive: ['All projects', goTo('#archive')],
+        apps: ['Kiosk and event apps', goTo('#apps')],
+        games: ['Published games', goTo('#games')],
+        archive: ['Websites, AR and 3D', goTo('#archive')],
         stack: ['Tools I use', goTo('#skills')],
         contact: ['Get in touch', goTo('#contact')],
         timer: ['Play the reaction test', press('[data-open-modal="reaction-modal"]')],
@@ -264,7 +266,7 @@
         ],
         wall: [
             ['Input', 'Touchscreen kiosk'],
-            ['Software', 'HTML, CSS and JS', 'PHP'],
+            ['Software', 'HTML, CSS and JS'],
             ['Data', 'Firebase'],
             ['Display', 'Large-format LED wall']
         ]
